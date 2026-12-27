@@ -229,23 +229,83 @@
       gap: 12px;
     }
 
-    .category-card {
+    .category-card,
+    .add-category-card {
+      position: relative;
       min-width: 0;
-      border: 0;
       border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 12px 28px rgba(63, 52, 120, .13);
       padding: 18px 6px 16px;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      transition: transform .18s ease, box-shadow .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .category-card {
+      border: 0;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(63, 52, 120, .13);
+      cursor: pointer;
     }
 
     .category-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(63, 52, 120, .18); }
     .category-card:active { transform: scale(.97); }
+
+    .add-category-card {
+      border: 2px dashed rgba(124, 58, 237, .42);
+      background: rgba(255,255,255,.58);
+      color: #7c3aed;
+      cursor: pointer;
+      min-height: 132px;
+    }
+
+    .add-category-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.82);
+      border-color: #7c3aed;
+    }
+
+    .add-category-card .plus-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #6366f1, #a855f7);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(124,58,237,.25);
+    }
+
+    .add-category-card .add-label {
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .edit-cat-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 27px;
+      height: 27px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1edff;
+      color: #6d28d9;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .edit-cat-btn:hover { background: #e5dbff; transform: scale(1.08); }
 
     .category-icon {
       font-size: clamp(24px, 7vw, 34px);
@@ -256,7 +316,13 @@
     .category-name {
       font-size: clamp(12px, 3.4vw, 16px);
       font-weight: 900;
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.25;
+      min-height: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-wrap: anywhere;
     }
 
     .category-amount {
@@ -345,18 +411,29 @@
 
     .modal-title .icon { font-size: 28px; }
 
-    .close-btn {
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex: 0 0 auto;
+    }
+
+    .head-action,
+    .close-btn {
       width: 36px;
       height: 36px;
       border: 0;
       border-radius: 50%;
       background: #f3f0ff;
       color: #6d28d9;
-      font-size: 22px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
+      display: grid;
+      place-items: center;
     }
+
+    .close-btn { font-size: 22px; }
 
     .current-box {
       border-radius: 20px;
@@ -451,7 +528,8 @@
       margin-top: 12px;
     }
 
-    .custom-input {
+    .custom-input,
+    .category-name-input {
       width: 100%;
       min-width: 0;
       border: 2px solid #e4e4ef;
@@ -459,21 +537,72 @@
       padding: 13px 14px;
       font-weight: 800;
       outline: none;
+      font-family: inherit;
     }
 
-    .custom-input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,.12); }
+    .custom-input:focus,
+    .category-name-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139,92,246,.12);
+    }
 
-    .custom-btn {
+    .custom-btn,
+    .editor-btn {
       border: 0;
       border-radius: 15px;
       color: #fff;
       font-weight: 900;
       cursor: pointer;
       font-size: 14px;
+      padding: 13px 16px;
+      transition: transform .15s ease, filter .15s ease;
     }
+
+    .custom-btn:hover,
+    .editor-btn:hover { filter: brightness(1.05); }
+    .custom-btn:active,
+    .editor-btn:active { transform: scale(.97); }
 
     .custom-btn.add { background: #16a34a; }
     .custom-btn.sub { background: #dc2626; }
+
+    .icon-picker {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .icon-option {
+      aspect-ratio: 1;
+      border: 2px solid #e8e4f5;
+      border-radius: 14px;
+      background: #fbfaff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .icon-option:hover { transform: translateY(-2px); }
+    .icon-option.selected {
+      border-color: #7c3aed;
+      background: #f3efff;
+      box-shadow: 0 0 0 3px rgba(124,58,237,.13);
+    }
+
+    .editor-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .editor-actions.three { grid-template-columns: 1fr 1fr 1.2fr; }
+
+    .editor-btn.cancel { background: #e5e7eb; color: #374151; }
+    .editor-btn.save { background: linear-gradient(90deg, #4f46e5, #a83cc7); }
+    .editor-btn.delete { background: #fee2e2; color: #b91c1c; }
 
     .history {
       margin-top: 16px;
@@ -546,10 +675,16 @@
       .summary { gap: 8px; }
       .summary-card { min-height: 112px; border-radius: 20px; padding: 14px 5px; }
       .categories { gap: 8px; }
-      .category-card { border-radius: 20px; padding: 15px 4px 13px; }
+      .category-card,
+      .add-category-card { border-radius: 20px; padding: 15px 4px 13px; }
+      .add-category-card { min-height: 122px; }
       .topbar { padding: 14px 14px; }
       .share-btn span { display: none; }
       .custom-row { grid-template-columns: 1fr 78px 78px; }
+      .icon-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+      .icon-option { font-size: 19px; }
+      .editor-actions.three { grid-template-columns: 1fr 1fr; }
+      .editor-actions.three .delete { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -603,7 +738,7 @@
 
       <div class="categories" id="categoryGrid"></div>
 
-      <p class="hint">Klik salah satu kategori untuk menambah atau mengurangi nominal. Warna hijau berarti bertambah, merah berarti berkurang, dan biru berarti belum ada perubahan.</p>
+      <p class="hint">Klik kategori untuk mengatur nominal. Klik ikon pensil untuk mengubah nama/ikon, atau klik “Tambah Bagian” untuk membuat kategori baru seperti dana darurat. Hijau = bertambah, merah = berkurang, biru = belum berubah.</p>
 
       <div class="reset-row">
         <button class="reset-btn" id="resetBtn" type="button">Reset semua data</button>
@@ -618,124 +753,12 @@
           <span class="icon" id="modalIcon">📦</span>
           <span id="modalName">Kategori</span>
         </h3>
-        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Tutup">×</button>
+        <div class="modal-actions">
+          <button class="head-action" id="editCategoryBtn" type="button" aria-label="Edit nama kategori">✎</button>
+          <button class="close-btn" id="closeModalBtn" type="button" aria-label="Tutup">×</button>
+        </div>
       </div>
 
       <div class="current-box">
         <div class="current-label">Nominal saat ini</div>
-        <div class="current-amount none" id="modalAmount">Rp 0</div>
-      </div>
-
-      <div class="section-label">Pilih nominal untuk tambah / kurang</div>
-      <div class="denom-grid" id="denomGrid"></div>
-
-      <div class="section-label">Atau masukkan nominal sendiri</div>
-      <div class="custom-row">
-        <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="Contoh: 15000" autocomplete="off" />
-        <button class="custom-btn add" id="customAddBtn" type="button">Tambah</button>
-        <button class="custom-btn sub" id="customSubBtn" type="button">Kurang</button>
-      </div>
-
-      <div class="history">
-        <div class="section-label">Riwayat perubahan</div>
-        <ul class="history-list" id="historyList"></ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const STORAGE_KEY = "pembagian-gaji-bulanan-v1";
-    const DENOMINATIONS = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
-
-    const CATEGORIES = [
-      { key: "tabungan", name: "Tabungan", icon: "🧾" },
-      { key: "makan", name: "Makan", icon: "🍜" },
-      { key: "transport", name: "Transport", icon: "🚗" },
-      { key: "tagihan", name: "Tagihan", icon: "📄" }
-    ];
-
-    const defaultState = {
-      salary: 0,
-      salaryDirection: "none",
-      allocatedDirection: "none",
-      remainingDirection: "none",
-      categories: {
-        tabungan: { amount: 0, direction: "none", history: [] },
-        makan: { amount: 0, direction: "none", history: [] },
-        transport: { amount: 0, direction: "none", history: [] },
-        tagihan: { amount: 0, direction: "none", history: [] }
-      }
-    };
-
-    let state = loadState();
-    let activeCategory = null;
-    let toastTimer = null;
-
-    const $ = (id) => document.getElementById(id);
-
-    const categoryGrid = $("categoryGrid");
-    const salaryInput = $("salaryInput");
-    const totalSalaryEl = $("totalSalary");
-    const totalAllocatedEl = $("totalAllocated");
-    const totalRemainingEl = $("totalRemaining");
-
-    const overlay = $("modalOverlay");
-    const modalIcon = $("modalIcon");
-    const modalName = $("modalName");
-    const modalAmount = $("modalAmount");
-    const denomGrid = $("denomGrid");
-    const customAmount = $("customAmount");
-    const historyList = $("historyList");
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          categories: {
-            ...defaultState.categories,
-            ...(parsed.categories || {})
-          }
-        };
-      } catch (error) {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function formatRupiah(number) {
-      return "Rp " + Math.round(number).toLocaleString("id-ID");
-    }
-
-    function parseNumber(value) {
-      const digits = String(value || "").replace(/[^\d]/g, "");
-      return digits ? Number(digits) : 0;
-    }
-
-    function formatInput(value) {
-      const number = parseNumber(value);
-      return number ? number.toLocaleString("id-ID") : "";
-    }
-
-    function getTotalAllocated() {
-      return CATEGORIES.reduce((sum, cat) => sum + state.categories[cat.key].amount, 0);
-    }
-
-    function getRemaining() {
-      return state.salary - getTotalAllocated();
-    }
-
-    function setDirectionClass(element, direction) {
-      element.classList.remove("up", "down", "none");
-      element.classList.add(direction || "none");
-    }
-
-    function ren
+        <div class="current-
