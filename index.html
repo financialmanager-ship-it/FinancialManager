@@ -657,6 +657,21 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
+    .js-error {
+      display: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .js-error.show { display: block; }
+
     @keyframes modalPop {
       0% { opacity: 0; transform: scale(.78) translateY(28px); }
       70% { opacity: 1; transform: scale(1.035) translateY(-2px); }
@@ -689,6 +704,16 @@
   </style>
 </head>
 <body>
+  <div class="js-error" id="jsError"></div>
+  <script>
+    window.addEventListener("error", function (event) {
+      const box = document.getElementById("jsError");
+      if (!box) return;
+      box.classList.add("show");
+      box.textContent = "Terjadi error JavaScript: " + (event.message || "tidak diketahui") + ". Pastikan seluruh kode HTML tersalin utuh sampai tag </html>.";
+    });
+  </script>
+
   <header class="topbar">
     <div class="topbar-left">
       <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali">‹</button>
@@ -736,7 +761,28 @@
         <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
       </div>
 
-      <div class="categories" id="categoryGrid"></div>
+      <div class="categories" id="categoryGrid">
+        <article class="category-card" data-id="tabungan">
+          <span class="category-icon">🧾</span>
+          <span class="category-name">Tabungan</span>
+          <span class="category-amount none">Rp 0</span>
+        </article>
+        <article class="category-card" data-id="makan">
+          <span class="category-icon">🍜</span>
+          <span class="category-name">Makan</span>
+          <span class="category-amount none">Rp 0</span>
+        </article>
+        <article class="category-card" data-id="transport">
+          <span class="category-icon">🚗</span>
+          <span class="category-name">Transport</span>
+          <span class="category-amount none">Rp 0</span>
+        </article>
+        <article class="category-card" data-id="tagihan">
+          <span class="category-icon">📄</span>
+          <span class="category-name">Tagihan</span>
+          <span class="category-amount none">Rp 0</span>
+        </article>
+      </div>
 
       <p class="hint">Klik kategori untuk mengatur nominal. Klik ikon pensil untuk mengubah nama/ikon, atau klik “Tambah Bagian” untuk membuat kategori baru seperti dana darurat. Hijau = bertambah, merah = berkurang, biru = belum berubah.</p>
 
@@ -761,4 +807,615 @@
 
       <div class="current-box">
         <div class="current-label">Nominal saat ini</div>
-        <div class="current-
+        <div class="current-amount none" id="modalAmount">Rp 0</div>
+      </div>
+
+      <div class="section-label">Pilih nominal untuk tambah / kurang</div>
+      <div class="denom-grid" id="denomGrid"></div>
+
+      <div class="section-label">Atau masukkan nominal sendiri</div>
+      <div class="custom-row">
+        <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="Contoh: 15000" autocomplete="off" />
+        <button class="custom-btn add" id="customAddBtn" type="button">Tambah</button>
+        <button class="custom-btn sub" id="customSubBtn" type="button">Kurang</button>
+      </div>
+
+      <div class="history">
+        <div class="section-label">Riwayat perubahan</div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="categoryOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="categoryEditorTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="categoryEditorTitle">
+          <span class="icon">➕</span>
+          <span id="categoryEditorHeading">Tambah Bagian</span>
+        </h3>
+        <button class="close-btn" id="closeCategoryEditorBtn" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <label class="section-label" for="categoryNameInput">Nama bagian</label>
+      <input
+        class="category-name-input"
+        id="categoryNameInput"
+        type="text"
+        maxlength="30"
+        placeholder="Contoh: Dana Darurat"
+        autocomplete="off"
+      />
+
+      <div class="section-label">Pilih ikon</div>
+      <div class="icon-picker" id="iconPicker"></div>
+
+      <div class="editor-actions" id="categoryEditorActions">
+        <button class="editor-btn cancel" id="cancelCategoryBtn" type="button">Batal</button>
+        <button class="editor-btn save" id="saveCategoryBtn" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "pembagian-gaji-bulanan-v2";
+    const DENOMINATIONS = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+    const ICON_OPTIONS = ["🧾", "🍜", "🚗", "📄", "🆘", "🏥", "🎓", "🎮", "🛒", "💳", "🏠", "✈️", "🎁", "💊", "🐱", "👕"];
+
+    const DEFAULT_CATEGORIES = [
+      { id: "tabungan", name: "Tabungan", icon: "🧾" },
+      { id: "makan", name: "Makan", icon: "🍜" },
+      { id: "transport", name: "Transport", icon: "🚗" },
+      { id: "tagihan", name: "Tagihan", icon: "📄" }
+    ];
+
+    function createCategory(data = {}) {
+      return {
+        id: data.id || `cat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        name: data.name || "Bagian Baru",
+        icon: data.icon || "🧾",
+        amount: Number(data.amount) || 0,
+        direction: data.direction || "none",
+        history: Array.isArray(data.history) ? data.history : []
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        salary: 0,
+        salaryDirection: "none",
+        allocatedDirection: "none",
+        remainingDirection: "none",
+        categories: DEFAULT_CATEGORIES.map(createCategory)
+      };
+    }
+
+    function migrateCategories(parsed) {
+      if (Array.isArray(parsed.categories)) {
+        return parsed.categories.map(createCategory);
+      }
+
+      if (parsed.categories && typeof parsed.categories === "object") {
+        return DEFAULT_CATEGORIES.map((def) => {
+          const old = parsed.categories[def.id] || {};
+          return createCategory({
+            ...def,
+            ...old,
+            id: def.id
+          });
+        });
+      }
+
+      return DEFAULT_CATEGORIES.map(createCategory);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          categories: migrateCategories(parsed)
+        };
+      } catch (error) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeCategoryId = null;
+    let editingCategoryId = null;
+    let selectedIcon = ICON_OPTIONS[0];
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    const categoryGrid = $("categoryGrid");
+    const salaryInput = $("salaryInput");
+    const totalSalaryEl = $("totalSalary");
+    const totalAllocatedEl = $("totalAllocated");
+    const totalRemainingEl = $("totalRemaining");
+
+    const overlay = $("modalOverlay");
+    const modalIcon = $("modalIcon");
+    const modalName = $("modalName");
+    const modalAmount = $("modalAmount");
+    const denomGrid = $("denomGrid");
+    const customAmount = $("customAmount");
+    const historyList = $("historyList");
+
+    const categoryOverlay = $("categoryOverlay");
+    const categoryEditorTitle = $("categoryEditorTitle");
+    const categoryEditorHeading = $("categoryEditorHeading");
+    const categoryNameInput = $("categoryNameInput");
+    const iconPicker = $("iconPicker");
+    const categoryEditorActions = $("categoryEditorActions");
+    const deleteCategoryBtn = document.createElement("button");
+    deleteCategoryBtn.type = "button";
+    deleteCategoryBtn.className = "editor-btn delete";
+    deleteCategoryBtn.textContent = "Hapus";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatRupiah(number) {
+      return "Rp " + Math.round(number).toLocaleString("id-ID");
+    }
+
+    function parseNumber(value) {
+      const digits = String(value || "").replace(/[^\d]/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatInput(value) {
+      const number = parseNumber(value);
+      return number ? number.toLocaleString("id-ID") : "";
+    }
+
+    function getCategory(id) {
+      return state.categories.find((cat) => cat.id === id);
+    }
+
+    function getTotalAllocated() {
+      return state.categories.reduce((sum, cat) => sum + cat.amount, 0);
+    }
+
+    function getRemaining() {
+      return state.salary - getTotalAllocated();
+    }
+
+    function setDirectionClass(element, direction) {
+      element.classList.remove("up", "down", "none");
+      element.classList.add(direction || "none");
+    }
+
+    function renderCategories() {
+      categoryGrid.innerHTML = "";
+
+      state.categories.forEach((cat) => {
+        const card = document.createElement("article");
+        card.className = "category-card";
+        card.dataset.id = cat.id;
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `Atur ${cat.name}`);
+
+        card.innerHTML = `
+          <button class="edit-cat-btn" type="button" data-edit-id="${cat.id}" aria-label="Edit ${cat.name}">✎</button>
+          <span class="category-icon">${cat.icon}</span>
+          <span class="category-name">${cat.name}</span>
+          <span class="category-amount ${cat.direction}">${formatRupiah(cat.amount)}</span>
+        `;
+
+        card.addEventListener("click", (event) => {
+          if (event.target.closest(".edit-cat-btn")) return;
+          openModal(cat.id);
+        });
+
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openModal(cat.id);
+          }
+        });
+
+        categoryGrid.appendChild(card);
+      });
+
+      const addCard = document.createElement("button");
+      addCard.type = "button";
+      addCard.className = "add-category-card";
+      addCard.setAttribute("aria-label", "Tambah bagian baru");
+      addCard.innerHTML = `
+        <span class="plus-icon">+</span>
+        <span class="add-label">Tambah<br/>Bagian</span>
+      `;
+      addCard.addEventListener("click", () => openCategoryEditor());
+      categoryGrid.appendChild(addCard);
+    }
+
+    function renderSummary() {
+      const allocated = getTotalAllocated();
+      const remaining = getRemaining();
+
+      totalSalaryEl.textContent = formatRupiah(state.salary);
+      totalAllocatedEl.textContent = formatRupiah(allocated);
+      totalRemainingEl.textContent = formatRupiah(remaining);
+
+      setDirectionClass(totalSalaryEl, state.salaryDirection);
+      setDirectionClass(totalAllocatedEl, state.allocatedDirection);
+      setDirectionClass(totalRemainingEl, state.remainingDirection);
+    }
+
+    function renderAll() {
+      renderCategories();
+      renderSummary();
+      if (activeCategoryId) renderModal();
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function saveSalary() {
+      const newSalary = parseNumber(salaryInput.value);
+
+      if (!salaryInput.value.replace(/[^\d]/g, "")) {
+        showToast("Masukkan nominal gaji terlebih dahulu.");
+        salaryInput.focus();
+        return;
+      }
+
+      const previousSalary = state.salary;
+      state.salary = newSalary;
+
+      if (newSalary > previousSalary) {
+        state.salaryDirection = "up";
+        state.remainingDirection = "up";
+      } else if (newSalary < previousSalary) {
+        state.salaryDirection = "down";
+        state.remainingDirection = "down";
+      } else {
+        state.salaryDirection = "none";
+      }
+
+      const allocated = getTotalAllocated();
+      if (newSalary < allocated) {
+        showToast("Perhatian: total kategori sudah melebihi gaji.");
+      } else {
+        showToast("Total gaji tersimpan.");
+      }
+
+      salaryInput.value = formatInput(newSalary);
+      saveState();
+      renderAll();
+    }
+
+    function openModal(id) {
+      const cat = getCategory(id);
+      if (!cat) return;
+
+      activeCategoryId = id;
+      modalIcon.textContent = cat.icon;
+      modalName.textContent = cat.name;
+      customAmount.value = "";
+      renderModal();
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activeCategoryId = null;
+    }
+
+    function renderModal() {
+      const cat = getCategory(activeCategoryId);
+      if (!cat) {
+        closeModal();
+        return;
+      }
+
+      modalAmount.textContent = formatRupiah(cat.amount);
+      setDirectionClass(modalAmount, cat.direction);
+
+      denomGrid.innerHTML = "";
+      DENOMINATIONS.forEach((amount) => {
+        const row = document.createElement("div");
+        row.className = "denom-row";
+        row.innerHTML = `
+          <button class="step-btn minus" type="button" data-action="sub" data-amount="${amount}" aria-label="Kurangi ${formatRupiah(amount)}">−</button>
+          <span class="denom-value">${formatRupiah(amount)}</span>
+          <button class="step-btn plus" type="button" data-action="add" data-amount="${amount}" aria-label="Tambah ${formatRupiah(amount)}">+</button>
+        `;
+        denomGrid.appendChild(row);
+      });
+
+      historyList.innerHTML = "";
+      if (!cat.history.length) {
+        const empty = document.createElement("li");
+        empty.className = "history-empty";
+        empty.textContent = "Belum ada perubahan.";
+        historyList.appendChild(empty);
+      } else {
+        cat.history.slice(0, 6).forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "history-item";
+          const sign = item.delta > 0 ? "+" : "−";
+          li.innerHTML = `
+            <span>${item.time}</span>
+            <span class="delta ${item.delta > 0 ? "up" : "down"}">${sign}${formatRupiah(Math.abs(item.delta))}</span>
+          `;
+          historyList.appendChild(li);
+        });
+      }
+    }
+
+    function addHistory(id, delta) {
+      const cat = getCategory(id);
+      if (!cat) return;
+
+      const now = new Date();
+      const time = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      cat.history.unshift({ delta, time });
+      cat.history = cat.history.slice(0, 8);
+    }
+
+    function applyChange(id, delta) {
+      const cat = getCategory(id);
+      if (!cat || !delta) return;
+
+      const remainingBefore = state.salary - getTotalAllocated();
+
+      if (delta > 0 && delta > remainingBefore) {
+        showToast(`Sisa belum dibagi hanya ${formatRupiah(remainingBefore)}.`);
+        return;
+      }
+
+      if (delta < 0 && Math.abs(delta) > cat.amount) {
+        showToast("Nominal kategori tidak bisa kurang dari Rp 0.");
+        return;
+      }
+
+      cat.amount += delta;
+      cat.direction = delta > 0 ? "up" : "down";
+      addHistory(id, delta);
+
+      state.allocatedDirection = delta > 0 ? "up" : "down";
+      state.remainingDirection = delta > 0 ? "down" : "up";
+
+      saveState();
+      renderAll();
+
+      const card = document.querySelector(`.category-card[data-id="${id}"]`);
+      if (card) {
+        card.classList.remove("flash");
+        void card.offsetWidth;
+        card.classList.add("flash");
+      }
+
+      showToast(`${cat.name} ${delta > 0 ? "bertambah" : "berkurang"} ${formatRupiah(Math.abs(delta))}.`);
+    }
+
+    function renderIconPicker() {
+      iconPicker.innerHTML = "";
+      ICON_OPTIONS.forEach((icon) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `icon-option ${icon === selectedIcon ? "selected" : ""}`;
+        button.dataset.icon = icon;
+        button.textContent = icon;
+        button.setAttribute("aria-label", `Ikon ${icon}`);
+        button.addEventListener("click", () => {
+          selectedIcon = icon;
+          renderIconPicker();
+        });
+        iconPicker.appendChild(button);
+      });
+    }
+
+    function openCategoryEditor(id = null) {
+      editingCategoryId = id;
+      const cat = id ? getCategory(id) : null;
+
+      categoryEditorHeading.textContent = cat ? "Edit Bagian" : "Tambah Bagian";
+      categoryEditorTitle.querySelector(".icon").textContent = cat ? "✎" : "➕";
+      categoryNameInput.value = cat ? cat.name : "";
+      selectedIcon = cat ? cat.icon : ICON_OPTIONS[0];
+
+      categoryEditorActions.classList.toggle("three", Boolean(cat));
+      if (cat) {
+        if (!deleteCategoryBtn.isConnected) categoryEditorActions.prepend(deleteCategoryBtn);
+      } else if (deleteCategoryBtn.isConnected) {
+        deleteCategoryBtn.remove();
+      }
+
+      renderIconPicker();
+      categoryOverlay.classList.add("open");
+      categoryOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      setTimeout(() => categoryNameInput.focus(), 120);
+    }
+
+    function closeCategoryEditor() {
+      categoryOverlay.classList.remove("open");
+      categoryOverlay.setAttribute("aria-hidden", "true");
+      if (!overlay.classList.contains("open")) document.body.style.overflow = "";
+      editingCategoryId = null;
+    }
+
+    function saveCategory() {
+      const name = categoryNameInput.value.trim();
+
+      if (!name) {
+        showToast("Nama bagian tidak boleh kosong.");
+        categoryNameInput.focus();
+        return;
+      }
+
+      if (editingCategoryId) {
+        const cat = getCategory(editingCategoryId);
+        if (cat) {
+          cat.name = name;
+          cat.icon = selectedIcon;
+          showToast("Bagian berhasil diperbarui.");
+        }
+      } else {
+        state.categories.push(createCategory({ name, icon: selectedIcon }));
+        showToast(`Bagian "${name}" ditambahkan.`);
+      }
+
+      saveState();
+      renderAll();
+      closeCategoryEditor();
+    }
+
+    function deleteCategory() {
+      if (!editingCategoryId) return;
+
+      const cat = getCategory(editingCategoryId);
+      if (!cat) return;
+
+      const confirmed = window.confirm(`Hapus bagian "${cat.name}" beserta nominal dan riwayatnya?`);
+      if (!confirmed) return;
+
+      state.categories = state.categories.filter((item) => item.id !== editingCategoryId);
+      saveState();
+      renderAll();
+      closeCategoryEditor();
+      showToast("Bagian dihapus.");
+    }
+
+    function resetAll() {
+      const confirmed = window.confirm("Yakin ingin menghapus semua nominal, kategori, dan riwayat?");
+      if (!confirmed) return;
+
+      state = createDefaultState();
+      salaryInput.value = "";
+      saveState();
+      renderAll();
+      closeModal();
+      closeCategoryEditor();
+      showToast("Semua data sudah direset.");
+    }
+
+    function sharePage() {
+      const shareData = {
+        title: "Pembagian Gaji Bulanan",
+        text: "Atur pembagian gaji bulanan kamu dengan mudah.",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        showToast("Link halaman disalin.");
+      } else {
+        showToast("Bagikan melalui menu browser.");
+      }
+    }
+
+    salaryInput.addEventListener("input", () => {
+      salaryInput.value = formatInput(salaryInput.value);
+    });
+
+    salaryInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") saveSalary();
+    });
+
+    $("saveSalaryBtn").addEventListener("click", saveSalary);
+    $("resetBtn").addEventListener("click", resetAll);
+    $("shareBtn").addEventListener("click", sharePage);
+    $("backBtn").addEventListener("click", () => {
+      if (window.history.length > 1) window.history.back();
+      else showToast("Kamu sudah berada di halaman utama.");
+    });
+
+    categoryGrid.addEventListener("click", (event) => {
+      const editButton = event.target.closest(".edit-cat-btn");
+      if (editButton) {
+        event.stopPropagation();
+        openCategoryEditor(editButton.dataset.editId);
+      }
+    });
+
+    denomGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || !activeCategoryId) return;
+
+      const amount = Number(button.dataset.amount);
+      const action = button.dataset.action;
+      applyChange(activeCategoryId, action === "add" ? amount : -amount);
+    });
+
+    customAmount.addEventListener("input", () => {
+      customAmount.value = formatInput(customAmount.value);
+    });
+
+    $("customAddBtn").addEventListener("click", () => {
+      const amount = parseNumber(customAmount.value);
+      if (!amount) {
+        showToast("Masukkan nominal yang valid.");
+        return;
+      }
+      applyChange(activeCategoryId, amount);
+      customAmount.value = "";
+    });
+
+    $("customSubBtn").addEventListener("click", () => {
+      const amount = parseNumber(customAmount.value);
+      if (!amount) {
+        showToast("Masukkan nominal yang valid.");
+        return;
+      }
+      applyChange(activeCategoryId, -amount);
+      customAmount.value = "";
+    });
+
+    $("editCategoryBtn").addEventListener("click", () => {
+      if (activeCategoryId) openCategoryEditor(activeCategoryId);
+    });
+
+    $("closeModalBtn").addEventListener("click", closeModal);
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeModal();
+    });
+
+    $("closeCategoryEditorBtn").addEventListener("click", closeCategoryEditor);
+    $("cancelCategoryBtn").addEventListener("click", closeCategoryEditor);
+    $("saveCategoryBtn").addEventListener("click", saveCategory);
+    deleteCategoryBtn.addEventListener("click", deleteCategory);
+    categoryNameInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") saveCategory();
+    });
+
+    categoryOverlay.addEventListener("click", (event) => {
+      if (event.target === categoryOverlay) closeCategoryEditor();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (categoryOverlay.classList.contains("open")) closeCategoryEditor();
+      else if (overlay.classList.contains("open")) closeModal();
+    });
+
+    salaryInput.value = state.salary ? formatInput(state.salary) : "";
+    renderAll();
+  </script>
+</body>
+</html>
