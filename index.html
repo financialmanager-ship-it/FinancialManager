@@ -1,1421 +1,295 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pembagian Gaji Bulanan</title>
-  <style>
-    :root {
-      --purple-1: #5148d8;
-      --purple-2: #8b35c9;
-      --purple-3: #d45aa8;
-      --blue: #1e3a8a;
-      --green: #15803d;
-      --red: #dc2626;
-      --ink: #20243a;
-      --muted: #74788f;
-      --card: rgba(255, 255, 255, 0.94);
-      --shadow: 0 18px 45px rgba(74, 43, 143, 0.22);
-      --radius-lg: 30px;
-      --radius-md: 22px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 8%, rgba(255,255,255,.22), transparent 28%),
-        linear-gradient(160deg, #4d46d6 0%, #9137c8 38%, #d8669e 68%, #f6b36e 100%);
-      padding-bottom: 42px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 20px;
-      color: #fff;
-      background: linear-gradient(180deg, rgba(58,48,180,.96), rgba(83,49,190,.88));
-      backdrop-filter: blur(12px);
-    }
-
-    .topbar-left, .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border: 0;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      background: rgba(255,255,255,.14);
-      cursor: pointer;
-      font-size: 20px;
-      transition: transform .18s ease, background .18s ease;
-    }
-
-    .icon-btn:hover { background: rgba(255,255,255,.24); transform: translateY(-1px); }
-    .icon-btn:active { transform: scale(.94); }
-
-    .topbar h1 {
-      margin: 0;
-      font-size: clamp(17px, 4.6vw, 22px);
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .share-btn {
-      border: 0;
-      background: transparent;
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      padding: 8px 6px;
-    }
-
-    .page {
-      width: min(100% - 24px, 560px);
-      margin: 24px auto 0;
-    }
-
-    .panel {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      padding: 26px 20px 24px;
-      border: 1px solid rgba(255,255,255,.65);
-    }
-
-    .title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 0 22px;
-      color: #7c3aed;
-      font-size: clamp(24px, 6.4vw, 34px);
-      font-weight: 900;
-      letter-spacing: -.03em;
-    }
-
-    .title .money-bag { font-size: .95em; }
-
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .summary-card {
-      min-height: 128px;
-      border-radius: 24px;
-      padding: 18px 8px 16px;
-      text-align: center;
-      color: #fff;
-      background: linear-gradient(145deg, #5554d9, #9a3cc9);
-      box-shadow: 0 14px 28px rgba(105, 54, 196, .28);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .summary-label {
-      font-size: clamp(10px, 2.8vw, 13px);
-      line-height: 1.25;
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      opacity: .92;
-    }
-
-    .summary-value {
-      font-size: clamp(17px, 4.8vw, 25px);
-      line-height: 1.1;
-      font-weight: 900;
-      letter-spacing: -.03em;
-      word-break: break-word;
-      transition: color .25s ease, transform .25s ease;
-    }
-
-    .summary-value.up { color: #bbf7d0; }
-    .summary-value.down { color: #fecaca; }
-    .summary-value.none { color: #fff; }
-
-    .salary-box {
-      background: rgba(255,255,255,.78);
-      border: 1px solid rgba(124, 58, 237, .13);
-      border-radius: 24px;
-      padding: 20px 18px 18px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
-      margin-bottom: 22px;
-    }
-
-    .salary-box label {
-      display: block;
-      font-size: clamp(15px, 4vw, 18px);
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .salary-input-wrap { position: relative; }
-
-    .salary-input {
-      width: 100%;
-      border: 2px solid #e4e4ef;
-      border-radius: 999px;
-      background: #fff;
-      padding: 17px 22px;
-      font-size: clamp(16px, 4.4vw, 20px);
-      font-weight: 700;
-      color: var(--ink);
-      outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-
-    .salary-input:focus {
-      border-color: #8b5cf6;
-      box-shadow: 0 0 0 5px rgba(139, 92, 246, .14);
-    }
-
-    .salary-input::placeholder { color: #9ca0b3; font-weight: 600; }
-
-    .save-btn {
-      width: 100%;
-      margin-top: 14px;
-      border: 0;
-      border-radius: 999px;
-      padding: 17px 20px;
-      color: #fff;
-      font-size: clamp(16px, 4.3vw, 19px);
-      font-weight: 900;
-      cursor: pointer;
-      background: linear-gradient(90deg, #4f46e5, #a83cc7);
-      box-shadow: 0 14px 28px rgba(112, 55, 205, .28);
-      transition: transform .18s ease, filter .18s ease;
-    }
-
-    .save-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
-    .save-btn:active { transform: scale(.985); }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .category-card,
-    .add-category-card {
-      position: relative;
-      min-width: 0;
-      border-radius: 24px;
-      padding: 18px 6px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-
-    .category-card {
-      border: 0;
-      background: #fff;
-      box-shadow: 0 12px 28px rgba(63, 52, 120, .13);
-      cursor: pointer;
-    }
-
-    .category-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(63, 52, 120, .18); }
-    .category-card:active { transform: scale(.97); }
-
-    .add-category-card {
-      border: 2px dashed rgba(124, 58, 237, .42);
-      background: rgba(255,255,255,.58);
-      color: #7c3aed;
-      cursor: pointer;
-      min-height: 132px;
-    }
-
-    .add-category-card:hover {
-      transform: translateY(-3px);
-      background: rgba(255,255,255,.82);
-      border-color: #7c3aed;
-    }
-
-    .add-category-card .plus-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #6366f1, #a855f7);
-      color: #fff;
-      font-size: 28px;
-      font-weight: 900;
-      box-shadow: 0 10px 20px rgba(124,58,237,.25);
-    }
-
-    .add-category-card .add-label {
-      font-size: clamp(11px, 3vw, 14px);
-      font-weight: 900;
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .edit-cat-btn {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 27px;
-      height: 27px;
-      border: 0;
-      border-radius: 50%;
-      background: #f1edff;
-      color: #6d28d9;
-      font-size: 13px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      z-index: 2;
-      transition: background .15s ease, transform .15s ease;
-    }
-
-    .edit-cat-btn:hover { background: #e5dbff; transform: scale(1.08); }
-
-    .category-icon {
-      font-size: clamp(24px, 7vw, 34px);
-      line-height: 1;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,.12));
-    }
-
-    .category-name {
-      font-size: clamp(12px, 3.4vw, 16px);
-      font-weight: 900;
-      text-align: center;
-      line-height: 1.25;
-      min-height: 2.5em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-wrap: anywhere;
-    }
-
-    .category-amount {
-      font-size: clamp(13px, 3.7vw, 18px);
-      font-weight: 900;
-      letter-spacing: -.02em;
-      color: var(--blue);
-      transition: color .22s ease, transform .22s ease;
-      word-break: break-word;
-      text-align: center;
-    }
-
-    .category-amount.up { color: var(--green); }
-    .category-amount.down { color: var(--red); }
-    .category-amount.none { color: var(--blue); }
-
-    .category-card.flash .category-amount { animation: amountPop .32s cubic-bezier(.34,1.56,.64,1); }
-
-    .hint {
-      margin: 18px 4px 0;
-      text-align: center;
-      color: #7b7f95;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .reset-row { text-align: center; margin-top: 14px; }
-    .reset-btn {
-      border: 0;
-      background: transparent;
-      color: #7c3aed;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 8px 12px;
-      border-radius: 999px;
-    }
-    .reset-btn:hover { background: rgba(124,58,237,.09); }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: rgba(31, 22, 68, .52);
-      backdrop-filter: blur(7px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .22s ease;
-    }
-
-    .overlay.open { opacity: 1; pointer-events: auto; }
-
-    .modal {
-      width: min(100%, 470px);
-      max-height: calc(100vh - 36px);
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 28px;
-      padding: 24px 20px 20px;
-      box-shadow: 0 28px 70px rgba(25, 14, 65, .38);
-      transform: scale(.82) translateY(24px);
-      opacity: 0;
-    }
-
-    .overlay.open .modal { animation: modalPop .32s cubic-bezier(.34,1.56,.64,1) forwards; }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      font-size: 23px;
-      font-weight: 900;
-      color: #4c1d95;
-    }
-
-    .modal-title .icon { font-size: 28px; }
-
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 0 0 auto;
-    }
-
-    .head-action,
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 50%;
-      background: #f3f0ff;
-      color: #6d28d9;
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .close-btn { font-size: 22px; }
-
-    .current-box {
-      border-radius: 20px;
-      padding: 16px;
-      text-align: center;
-      background: linear-gradient(145deg, #f5f3ff, #fdf2f8);
-      margin-bottom: 18px;
-    }
-
-    .current-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: #7c7f95;
-      font-weight: 900;
-      margin-bottom: 5px;
-    }
-
-    .current-amount {
-      font-size: clamp(26px, 7vw, 34px);
-      font-weight: 950;
-      letter-spacing: -.04em;
-      color: var(--blue);
-    }
-
-    .current-amount.up { color: var(--green); }
-    .current-amount.down { color: var(--red); }
-    .current-amount.none { color: var(--blue); }
-
-    .section-label {
-      margin: 16px 0 10px;
-      font-size: 14px;
-      font-weight: 900;
-      color: #4b5563;
-    }
-
-    .denom-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .denom-row {
-      display: grid;
-      grid-template-columns: 38px 1fr 38px;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid #e8e4f5;
-      border-radius: 16px;
-      background: #fbfaff;
-      padding: 7px;
-    }
-
-    .denom-value {
-      text-align: center;
-      font-weight: 900;
-      font-size: 14px;
-      color: #3730a3;
-      white-space: nowrap;
-    }
-
-    .step-btn {
-      width: 38px;
-      height: 38px;
-      border: 0;
-      border-radius: 13px;
-      font-size: 22px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform .15s ease, filter .15s ease;
-    }
-
-    .step-btn.plus {
-      color: #fff;
-      background: linear-gradient(145deg, #22c55e, #15803d);
-      box-shadow: 0 7px 14px rgba(22,163,74,.25);
-    }
-
-    .step-btn.minus {
-      color: #fff;
-      background: linear-gradient(145deg, #fb7185, #dc2626);
-      box-shadow: 0 7px 14px rgba(220,38,38,.22);
-    }
-
-    .step-btn:hover { filter: brightness(1.06); }
-    .step-btn:active { transform: scale(.9); }
-
-    .custom-row {
-      display: grid;
-      grid-template-columns: 1fr 92px 92px;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .custom-input,
-    .category-name-input {
-      width: 100%;
-      min-width: 0;
-      border: 2px solid #e4e4ef;
-      border-radius: 15px;
-      padding: 13px 14px;
-      font-weight: 800;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .custom-input:focus,
-    .category-name-input:focus {
-      border-color: #8b5cf6;
-      box-shadow: 0 0 0 4px rgba(139,92,246,.12);
-    }
-
-    .custom-btn,
-    .editor-btn {
-      border: 0;
-      border-radius: 15px;
-      color: #fff;
-      font-weight: 900;
-      cursor: pointer;
-      font-size: 14px;
-      padding: 13px 16px;
-      transition: transform .15s ease, filter .15s ease;
-    }
-
-    .custom-btn:hover,
-    .editor-btn:hover { filter: brightness(1.05); }
-    .custom-btn:active,
-    .editor-btn:active { transform: scale(.97); }
-
-    .custom-btn.add { background: #16a34a; }
-    .custom-btn.sub { background: #dc2626; }
-
-    .icon-picker {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .icon-option {
-      aspect-ratio: 1;
-      border: 2px solid #e8e4f5;
-      border-radius: 14px;
-      background: #fbfaff;
-      font-size: 22px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform .15s ease, border-color .15s ease, background .15s ease;
-    }
-
-    .icon-option:hover { transform: translateY(-2px); }
-    .icon-option.selected {
-      border-color: #7c3aed;
-      background: #f3efff;
-      box-shadow: 0 0 0 3px rgba(124,58,237,.13);
-    }
-
-    .editor-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .editor-actions.three { grid-template-columns: 1fr 1fr 1.2fr; }
-
-    .editor-btn.cancel { background: #e5e7eb; color: #374151; }
-    .editor-btn.save { background: linear-gradient(90deg, #4f46e5, #a83cc7); }
-    .editor-btn.delete { background: #fee2e2; color: #b91c1c; }
-
-    .history {
-      margin-top: 16px;
-      border-top: 1px dashed #ddd6fe;
-      padding-top: 12px;
-    }
-
-    .history-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      max-height: 132px;
-      overflow-y: auto;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      background: #f8f7ff;
-      border-radius: 12px;
-      padding: 9px 11px;
-    }
-
-    .history-item .delta.up { color: var(--green); }
-    .history-item .delta.down { color: var(--red); }
-    .history-empty { color: #8b8fa3; font-size: 13px; text-align: center; padding: 8px 0; }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      z-index: 80;
-      transform: translate(-50%, 20px) scale(.96);
-      opacity: 0;
-      pointer-events: none;
-      background: rgba(31, 24, 68, .94);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 14px 34px rgba(0,0,0,.25);
-      transition: opacity .22s ease, transform .22s ease;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-
-    .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
-
-    .js-error {
-      display: none;
-      margin: 0 0 14px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: #fee2e2;
-      color: #991b1b;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.45;
-      word-break: break-word;
-    }
-
-    .js-error.show { display: block; }
-
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(.78) translateY(28px); }
-      70% { opacity: 1; transform: scale(1.035) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes amountPop {
-      0% { transform: scale(.82); }
-      55% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-
-    @media (max-width: 430px) {
-      .page { width: min(100% - 16px, 560px); margin-top: 16px; }
-      .panel { padding: 22px 14px 18px; border-radius: 26px; }
-      .summary { gap: 8px; }
-      .summary-card { min-height: 112px; border-radius: 20px; padding: 14px 5px; }
-      .categories { gap: 8px; }
-      .category-card,
-      .add-category-card { border-radius: 20px; padding: 15px 4px 13px; }
-      .add-category-card { min-height: 122px; }
-      .topbar { padding: 14px 14px; }
-      .share-btn span { display: none; }
-      .custom-row { grid-template-columns: 1fr 78px 78px; }
-      .icon-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-      .icon-option { font-size: 19px; }
-      .editor-actions.three { grid-template-columns: 1fr 1fr; }
-      .editor-actions.three .delete { grid-column: 1 / -1; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembagian Gaji Bulanan</title>
+<style>
+:root{--blue:#1e3a8a;--green:#15803d;--red:#dc2626;--ink:#20243a;--muted:#74788f;--purple:#7c3aed;--card:rgba(255,255,255,.95);--shadow:0 18px 45px rgba(74,43,143,.22)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.22),transparent 28%),linear-gradient(160deg,#4d46d6,#9137c8 38%,#d8669e 68%,#f6b36e);padding-bottom:42px}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(180deg,rgba(58,48,180,.97),rgba(83,49,190,.9));backdrop-filter:blur(12px)}
+.topbar h1{margin:0;font-size:clamp(17px,4.6vw,22px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn,.share-btn{border:0;color:#fff;background:rgba(255,255,255,.15);cursor:pointer;border-radius:50%;width:38px;height:38px;font-size:20px;display:grid;place-items:center}
+.share-btn{width:auto;border-radius:999px;padding:0 14px;font-size:14px;font-weight:800;gap:6px;display:flex}
+.page{width:min(100% - 24px,580px);margin:22px auto 0}.panel{background:var(--card);border-radius:30px;box-shadow:var(--shadow);padding:24px 18px;border:1px solid rgba(255,255,255,.65)}
+.title{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--purple);font-size:clamp(23px,6vw,32px);font-weight:950;margin:0 0 18px}
+.month-bar{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:12px}
+.month-bar input,.date-input,.salary-input,.custom-input,.category-name-input{width:100%;border:2px solid #e4e4ef;border-radius:15px;background:#fff;padding:13px 14px;font-weight:800;color:var(--ink);outline:none;font-family:inherit}
+.month-bar input{text-align:center}.month-bar input:focus,.date-input:focus,.salary-input:focus,.custom-input:focus,.category-name-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.13)}
+.nav-btn{height:46px;border:0;border-radius:15px;background:#f1edff;color:#6d28d9;font-size:22px;font-weight:900;cursor:pointer}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.field-label{display:block;font-size:12px;font-weight:900;color:#6b7280;margin:0 0 6px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.summary-card{min-height:118px;border-radius:22px;padding:15px 7px;text-align:center;color:#fff;background:linear-gradient(145deg,#5554d9,#9a3cc9);box-shadow:0 14px 28px rgba(105,54,196,.28);display:flex;flex-direction:column;justify-content:center;gap:7px}.summary-label{font-size:clamp(9px,2.6vw,12px);font-weight:900;text-transform:uppercase;line-height:1.25;opacity:.92}.summary-value{font-size:clamp(15px,4.3vw,23px);font-weight:950;word-break:break-word}.up{color:#bbf7d0!important}.down{color:#fecaca!important}.none{color:#fff!important}
+.salary-box,.carry-box{background:rgba(255,255,255,.8);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:18px;margin-bottom:16px}.salary-box label{font-size:16px;font-weight:900;display:block;margin-bottom:12px}.salary-input{border-radius:999px;padding:16px 20px;font-size:18px}
+.save-btn,.primary-btn{width:100%;margin-top:12px;border:0;border-radius:999px;padding:16px;color:#fff;font-size:17px;font-weight:950;cursor:pointer;background:linear-gradient(90deg,#4f46e5,#a83cc7);box-shadow:0 14px 28px rgba(112,55,205,.28)}.primary-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.carry-line{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f5f3ff;border-radius:14px;padding:11px 13px;font-size:13px;font-weight:850;color:#5b21b6;margin-bottom:12px}.link-btn{border:0;background:transparent;color:#7c3aed;font-weight:950;cursor:pointer;padding:4px}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-card,.add-category-card{position:relative;min-width:0;border-radius:22px;padding:17px 5px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.18s}.category-card{border:0;background:#fff;box-shadow:0 12px 28px rgba(63,52,120,.13);cursor:pointer}.category-card:hover,.add-category-card:hover{transform:translateY(-3px)}.add-category-card{border:2px dashed rgba(124,58,237,.42);background:rgba(255,255,255,.58);color:#7c3aed;min-height:126px;cursor:pointer}.plus-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6366f1,#a855f7);color:#fff;font-size:27px;font-weight:950}.add-label{font-size:12px;font-weight:950;text-align:center;line-height:1.25}
+.edit-cat-btn{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#f1edff;color:#6d28d9;cursor:pointer;z-index:2}.category-icon{font-size:28px}.category-name{font-size:13px;font-weight:950;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center;overflow-wrap:anywhere}.category-amount{font-size:14px;font-weight:950;color:var(--blue);text-align:center;word-break:break-word}.category-amount.up{color:var(--green)}.category-amount.down{color:var(--red)}.badge{font-size:9px;font-weight:950;color:#6d28d9;background:#ede9fe;border-radius:999px;padding:2px 6px}
+.hint{text-align:center;color:#7b7f95;font-size:13px;line-height:1.55;margin:16px 4px}.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ghost-btn{border:0;border-radius:999px;padding:13px;background:#f1edff;color:#6d28d9;font-weight:950;cursor:pointer}.reset-btn{background:transparent;color:#7c3aed}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(31,22,68,.52);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:.22s}.overlay.open{opacity:1;pointer-events:auto}.modal{width:min(100%,470px);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:28px;padding:23px 19px;box-shadow:0 28px 70px rgba(25,14,65,.38);transform:scale(.82) translateY(24px);opacity:0}.overlay.open .modal{animation:pop .32s cubic-bezier(.34,1.56,.64,1) forwards}@keyframes pop{to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:15px}.modal-title{margin:0;color:#4c1d95;font-size:22px;font-weight:950;display:flex;gap:9px;align-items:center}.modal-actions{display:flex;gap:7px}.head-action,.close-btn{width:35px;height:35px;border:0;border-radius:50%;background:#f3f0ff;color:#6d28d9;font-size:18px;cursor:pointer}.close-btn{font-size:22px}
+.current-box{border-radius:20px;padding:15px;text-align:center;background:linear-gradient(145deg,#f5f3ff,#fdf2f8);margin-bottom:16px}.current-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c7f95;font-weight:950}.current-amount{font-size:30px;font-weight:950;color:var(--blue)}.current-amount.up{color:var(--green)}.current-amount.down{color:var(--red)}
+.section-label{font-size:14px;font-weight:950;color:#4b5563;margin:15px 0 9px}.denom-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.denom-row{display:grid;grid-template-columns:36px 1fr 36px;gap:5px;align-items:center;border:1px solid #e8e4f5;border-radius:15px;background:#fbfaff;padding:6px}.denom-value{text-align:center;font-size:13px;font-weight:950;color:#3730a3;white-space:nowrap}.step-btn{height:36px;border:0;border-radius:12px;color:#fff;font-size:21px;font-weight:950;cursor:pointer}.plus{background:#16a34a}.minus{background:#dc2626}
+.custom-row{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;margin-top:11px}.custom-btn,.editor-btn{border:0;border-radius:14px;color:#fff;font-weight:950;padding:13px 14px;cursor:pointer}.custom-btn.add,.editor-btn.save{background:#16a34a}.custom-btn.sub,.editor-btn.delete{background:#dc2626}.editor-btn.cancel{background:#e5e7eb;color:#374151}.editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.editor-actions.three{grid-template-columns:1fr 1fr 1.15fr}.check-row{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:850;color:#4b5563;margin:13px 0}.check-row input{width:19px;height:19px;accent-color:#7c3aed}
+.icon-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.icon-option{aspect-ratio:1;border:2px solid #e8e4f5;border-radius:13px;background:#fbfaff;font-size:21px;cursor:pointer}.icon-option.selected{border-color:#7c3aed;background:#f3efff;box-shadow:0 0 0 3px rgba(124,58,237,.13)}
+.history-list{display:grid;gap:10px;margin-top:14px}.month-card{border:1px solid #e8e4f5;border-radius:20px;padding:15px;background:#fbfaff}.month-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.month-card-title{font-weight:950;color:#4c1d95;font-size:16px}.month-card-date{font-size:12px;color:#7b7f95;font-weight:800}.month-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.month-grid div{background:#fff;border-radius:12px;padding:9px}.month-grid b{display:block;color:#6b7280;font-size:10px;text-transform:uppercase;margin-bottom:3px}.month-grid span{font-weight:950}.month-open{width:100%;margin-top:10px;border:0;border-radius:12px;background:#ede9fe;color:#6d28d9;font-weight:950;padding:10px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:22px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(31,24,68,.95);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:850;max-width:calc(100vw - 32px);text-align:center;transition:.22s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:430px){.page{width:min(100% - 16px,580px);margin-top:16px}.panel{padding:21px 13px}.summary-card{min-height:108px}.categories{gap:8px}.category-card,.add-category-card{border-radius:19px;padding:14px 4px}.add-category-card{min-height:118px}.topbar{padding:14px}.share-btn span{display:none}.custom-row{grid-template-columns:1fr 76px 76px}.editor-actions.three{grid-template-columns:1fr 1fr}.editor-actions.three .delete{grid-column:1/-1}}
+</style>
 </head>
 <body>
-  <div class="js-error" id="jsError"></div>
-  <script>
-    window.addEventListener("error", function (event) {
-      const box = document.getElementById("jsError");
-      if (!box) return;
-      box.classList.add("show");
-      box.textContent = "Terjadi error JavaScript: " + (event.message || "tidak diketahui") + ". Pastikan seluruh kode HTML tersalin utuh sampai tag </html>.";
-    });
-  </script>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+    <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali">‹</button>
+    <h1 id="pageTitle">Pembagian Gaji Bulanan</h1>
+  </div>
+  <button class="share-btn" id="shareBtn" type="button"><span>↗</span><span>Bagikan</span></button>
+</header>
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali">‹</button>
-      <h1>Pembagian Gaji Bulanan</h1>
+<main class="page" id="mainPage">
+  <section class="panel">
+    <h2 class="title">💰 Pembagian Gaji Bulanan</h2>
+
+    <div class="month-bar">
+      <button class="nav-btn" id="prevMonth" type="button">‹</button>
+      <input type="month" id="monthInput" aria-label="Bulan">
+      <button class="nav-btn" id="nextMonth" type="button">›</button>
     </div>
-    <div class="topbar-actions">
-      <button class="share-btn" id="shareBtn" type="button">
-        <span aria-hidden="true">↗</span>
-        <span>Bagikan</span>
-      </button>
+    <div class="date-row">
+      <div><label class="field-label" for="paydayInput">Tanggal gajian</label><input class="date-input" type="date" id="paydayInput"></div>
+      <div><label class="field-label">Sisa bulan lalu</label><div class="carry-line" style="margin:0;height:46px"><span id="carryText">Rp 0</span><button class="link-btn" id="goHistory" type="button">Atur</button></div></div>
     </div>
-  </header>
 
-  <main class="page">
-    <section class="panel">
-      <h2 class="title"><span class="money-bag">💰</span> Pembagian Gaji Bulanan</h2>
+    <div class="summary">
+      <div class="summary-card"><div class="summary-label">Total Gaji</div><div class="summary-value none" id="totalSalary">Rp 0</div></div>
+      <div class="summary-card"><div class="summary-label">Total Terbagi</div><div class="summary-value none" id="totalAllocated">Rp 0</div></div>
+      <div class="summary-card"><div class="summary-label">Sisa Belum Dibagi</div><div class="summary-value none" id="totalRemaining">Rp 0</div></div>
+    </div>
 
-      <div class="summary">
-        <div class="summary-card">
-          <div class="summary-label">Total Gaji</div>
-          <div class="summary-value none" id="totalSalary">Rp 0</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Total Terbagi</div>
-          <div class="summary-value none" id="totalAllocated">Rp 0</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Sisa Belum Dibagi</div>
-          <div class="summary-value none" id="totalRemaining">Rp 0</div>
-        </div>
-      </div>
+    <div class="salary-box">
+      <label for="salaryInput">Masukkan Total Gaji Bulanan Kamu</label>
+      <input class="salary-input" id="salaryInput" type="text" inputmode="numeric" placeholder="Contoh: 4000000">
+      <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
+    </div>
 
-      <div class="salary-box">
-        <label for="salaryInput">Masukkan Total Gaji Bulanan Kamu</label>
-        <div class="salary-input-wrap">
-          <input
-            class="salary-input"
-            id="salaryInput"
-            type="text"
-            inputmode="numeric"
-            placeholder="Contoh: 4000000"
-            autocomplete="off"
-          />
-        </div>
-        <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
-      </div>
+    <div class="categories" id="categoryGrid"></div>
+    <p class="hint">Klik kategori untuk mengatur nominal. Klik pensil untuk edit nama/ikon/tanda tabungan. Data tiap bulan tersimpan terpisah; bulan lama tidak hilang.</p>
+    <div class="actions-row">
+      <button class="ghost-btn" id="historyBtn" type="button">Riwayat & Sisa Lalu</button>
+      <button class="ghost-btn reset-btn" id="resetBtn" type="button">Reset Semua</button>
+    </div>
+  </section>
+</main>
 
-      <div class="categories" id="categoryGrid">
-        <article class="category-card" data-id="tabungan">
-          <span class="category-icon">🧾</span>
-          <span class="category-name">Tabungan</span>
-          <span class="category-amount none">Rp 0</span>
-        </article>
-        <article class="category-card" data-id="makan">
-          <span class="category-icon">🍜</span>
-          <span class="category-name">Makan</span>
-          <span class="category-amount none">Rp 0</span>
-        </article>
-        <article class="category-card" data-id="transport">
-          <span class="category-icon">🚗</span>
-          <span class="category-name">Transport</span>
-          <span class="category-amount none">Rp 0</span>
-        </article>
-        <article class="category-card" data-id="tagihan">
-          <span class="category-icon">📄</span>
-          <span class="category-name">Tagihan</span>
-          <span class="category-amount none">Rp 0</span>
-        </article>
-      </div>
+<main class="page" id="historyPage" hidden>
+  <section class="panel">
+    <h2 class="title">📊 Riwayat Bulanan</h2>
+    <div class="summary">
+      <div class="summary-card"><div class="summary-label">Gaji Bulan Ini</div><div class="summary-value" id="histSalary">Rp 0</div></div>
+      <div class="summary-card"><div class="summary-label">Sisa Bulan Ini</div><div class="summary-value" id="histRemaining">Rp 0</div></div>
+      <div class="summary-card"><div class="summary-label">Tabungan Terkumpul</div><div class="summary-value" id="histSavings">Rp 0</div></div>
+    </div>
 
-      <p class="hint">Klik kategori untuk mengatur nominal. Klik ikon pensil untuk mengubah nama/ikon, atau klik “Tambah Bagian” untuk membuat kategori baru seperti dana darurat. Hijau = bertambah, merah = berkurang, biru = belum berubah.</p>
+    <div class="carry-box">
+      <label class="field-label" for="carryMonthInput">Pilih bulan</label>
+      <input class="category-name-input" type="month" id="carryMonthInput" style="margin-bottom:12px">
+      <label class="field-label" for="carryInput">Sisa uang dari bulan sebelumnya</label>
+      <input class="salary-input" id="carryInput" type="text" inputmode="numeric" placeholder="Contoh: 500000">
+      <button class="save-btn" id="saveCarryBtn" type="button">Simpan Sisa Bulan Lalu</button>
+    </div>
 
-      <div class="reset-row">
-        <button class="reset-btn" id="resetBtn" type="button">Reset semua data</button>
-      </div>
-    </section>
-  </main>
+    <div class="section-label">Semua bulan</div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+</main>
 
-  <div class="overlay" id="modalOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <h3 class="modal-title" id="modalTitle">
-          <span class="icon" id="modalIcon">📦</span>
-          <span id="modalName">Kategori</span>
-        </h3>
-        <div class="modal-actions">
-          <button class="head-action" id="editCategoryBtn" type="button" aria-label="Edit nama kategori">✎</button>
-          <button class="close-btn" id="closeModalBtn" type="button" aria-label="Tutup">×</button>
-        </div>
-      </div>
-
-      <div class="current-box">
-        <div class="current-label">Nominal saat ini</div>
-        <div class="current-amount none" id="modalAmount">Rp 0</div>
-      </div>
-
-      <div class="section-label">Pilih nominal untuk tambah / kurang</div>
-      <div class="denom-grid" id="denomGrid"></div>
-
-      <div class="section-label">Atau masukkan nominal sendiri</div>
-      <div class="custom-row">
-        <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="Contoh: 15000" autocomplete="off" />
-        <button class="custom-btn add" id="customAddBtn" type="button">Tambah</button>
-        <button class="custom-btn sub" id="customSubBtn" type="button">Kurang</button>
-      </div>
-
-      <div class="history">
-        <div class="section-label">Riwayat perubahan</div>
-        <ul class="history-list" id="historyList"></ul>
-      </div>
+<div class="overlay" id="amountOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 class="modal-title"><span id="modalIcon">🧾</span><span id="modalName">Kategori</span></h3>
+      <div class="modal-actions"><button class="head-action" id="editCategoryBtn" type="button">✎</button><button class="close-btn" id="closeAmountBtn" type="button">×</button></div>
+    </div>
+    <div class="current-box"><div class="current-label">Nominal saat ini</div><div class="current-amount none" id="modalAmount">Rp 0</div></div>
+    <div class="section-label">Pilih nominal</div>
+    <div class="denom-grid" id="denomGrid"></div>
+    <div class="section-label">Nominal sendiri</div>
+    <div class="custom-row">
+      <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="15000">
+      <button class="custom-btn add" id="addCustomBtn" type="button">Tambah</button>
+      <button class="custom-btn sub" id="subCustomBtn" type="button">Kurang</button>
     </div>
   </div>
+</div>
 
-  <div class="overlay" id="categoryOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="categoryEditorTitle">
-      <div class="modal-head">
-        <h3 class="modal-title" id="categoryEditorTitle">
-          <span class="icon">➕</span>
-          <span id="categoryEditorHeading">Tambah Bagian</span>
-        </h3>
-        <button class="close-btn" id="closeCategoryEditorBtn" type="button" aria-label="Tutup">×</button>
-      </div>
-
-      <label class="section-label" for="categoryNameInput">Nama bagian</label>
-      <input
-        class="category-name-input"
-        id="categoryNameInput"
-        type="text"
-        maxlength="30"
-        placeholder="Contoh: Dana Darurat"
-        autocomplete="off"
-      />
-
-      <div class="section-label">Pilih ikon</div>
-      <div class="icon-picker" id="iconPicker"></div>
-
-      <div class="editor-actions" id="categoryEditorActions">
-        <button class="editor-btn cancel" id="cancelCategoryBtn" type="button">Batal</button>
-        <button class="editor-btn save" id="saveCategoryBtn" type="button">Simpan</button>
-      </div>
+<div class="overlay" id="categoryOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 class="modal-title"><span>➕</span><span id="categoryEditorTitle">Tambah Bagian</span></h3>
+      <button class="close-btn" id="closeCategoryBtn" type="button">×</button>
+    </div>
+    <label class="field-label" for="categoryNameInput">Nama bagian</label>
+    <input class="category-name-input" id="categoryNameInput" maxlength="30" placeholder="Contoh: Dana Darurat">
+    <label class="check-row"><input type="checkbox" id="savingsCheck"> Hitung sebagai tabungan terkumpul</label>
+    <div class="section-label">Pilih ikon</div>
+    <div class="icon-picker" id="iconPicker"></div>
+    <div class="editor-actions" id="categoryActions">
+      <button class="editor-btn cancel" id="cancelCategoryBtn" type="button">Batal</button>
+      <button class="editor-btn save" id="saveCategoryBtn" type="button">Simpan</button>
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const STORAGE_KEY = "pembagian-gaji-bulanan-v2";
-    const DENOMINATIONS = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
-    const ICON_OPTIONS = ["🧾", "🍜", "🚗", "📄", "🆘", "🏥", "🎓", "🎮", "🛒", "💳", "🏠", "✈️", "🎁", "💊", "🐱", "👕"];
-
-    const DEFAULT_CATEGORIES = [
-      { id: "tabungan", name: "Tabungan", icon: "🧾" },
-      { id: "makan", name: "Makan", icon: "🍜" },
-      { id: "transport", name: "Transport", icon: "🚗" },
-      { id: "tagihan", name: "Tagihan", icon: "📄" }
-    ];
-
-    function createCategory(data = {}) {
-      return {
-        id: data.id || `cat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-        name: data.name || "Bagian Baru",
-        icon: data.icon || "🧾",
-        amount: Number(data.amount) || 0,
-        direction: data.direction || "none",
-        history: Array.isArray(data.history) ? data.history : []
-      };
-    }
-
-    function createDefaultState() {
-      return {
-        salary: 0,
-        salaryDirection: "none",
-        allocatedDirection: "none",
-        remainingDirection: "none",
-        categories: DEFAULT_CATEGORIES.map(createCategory)
-      };
-    }
-
-    function migrateCategories(parsed) {
-      if (Array.isArray(parsed.categories)) {
-        return parsed.categories.map(createCategory);
-      }
-
-      if (parsed.categories && typeof parsed.categories === "object") {
-        return DEFAULT_CATEGORIES.map((def) => {
-          const old = parsed.categories[def.id] || {};
-          return createCategory({
-            ...def,
-            ...old,
-            id: def.id
-          });
-        });
-      }
-
-      return DEFAULT_CATEGORIES.map(createCategory);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-
-        const parsed = JSON.parse(raw);
-        return {
-          ...createDefaultState(),
-          ...parsed,
-          categories: migrateCategories(parsed)
-        };
-      } catch (error) {
-        return createDefaultState();
-      }
-    }
-
-    let state = loadState();
-    let activeCategoryId = null;
-    let editingCategoryId = null;
-    let selectedIcon = ICON_OPTIONS[0];
-    let toastTimer = null;
-
-    const $ = (id) => document.getElementById(id);
-
-    const categoryGrid = $("categoryGrid");
-    const salaryInput = $("salaryInput");
-    const totalSalaryEl = $("totalSalary");
-    const totalAllocatedEl = $("totalAllocated");
-    const totalRemainingEl = $("totalRemaining");
-
-    const overlay = $("modalOverlay");
-    const modalIcon = $("modalIcon");
-    const modalName = $("modalName");
-    const modalAmount = $("modalAmount");
-    const denomGrid = $("denomGrid");
-    const customAmount = $("customAmount");
-    const historyList = $("historyList");
-
-    const categoryOverlay = $("categoryOverlay");
-    const categoryEditorTitle = $("categoryEditorTitle");
-    const categoryEditorHeading = $("categoryEditorHeading");
-    const categoryNameInput = $("categoryNameInput");
-    const iconPicker = $("iconPicker");
-    const categoryEditorActions = $("categoryEditorActions");
-    const deleteCategoryBtn = document.createElement("button");
-    deleteCategoryBtn.type = "button";
-    deleteCategoryBtn.className = "editor-btn delete";
-    deleteCategoryBtn.textContent = "Hapus";
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function formatRupiah(number) {
-      return "Rp " + Math.round(number).toLocaleString("id-ID");
-    }
-
-    function parseNumber(value) {
-      const digits = String(value || "").replace(/[^\d]/g, "");
-      return digits ? Number(digits) : 0;
-    }
-
-    function formatInput(value) {
-      const number = parseNumber(value);
-      return number ? number.toLocaleString("id-ID") : "";
-    }
-
-    function getCategory(id) {
-      return state.categories.find((cat) => cat.id === id);
-    }
-
-    function getTotalAllocated() {
-      return state.categories.reduce((sum, cat) => sum + cat.amount, 0);
-    }
-
-    function getRemaining() {
-      return state.salary - getTotalAllocated();
-    }
-
-    function setDirectionClass(element, direction) {
-      element.classList.remove("up", "down", "none");
-      element.classList.add(direction || "none");
-    }
-
-    function renderCategories() {
-      categoryGrid.innerHTML = "";
-
-      state.categories.forEach((cat) => {
-        const card = document.createElement("article");
-        card.className = "category-card";
-        card.dataset.id = cat.id;
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("aria-label", `Atur ${cat.name}`);
-
-        card.innerHTML = `
-          <button class="edit-cat-btn" type="button" data-edit-id="${cat.id}" aria-label="Edit ${cat.name}">✎</button>
-          <span class="category-icon">${cat.icon}</span>
-          <span class="category-name">${cat.name}</span>
-          <span class="category-amount ${cat.direction}">${formatRupiah(cat.amount)}</span>
-        `;
-
-        card.addEventListener("click", (event) => {
-          if (event.target.closest(".edit-cat-btn")) return;
-          openModal(cat.id);
-        });
-
-        card.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openModal(cat.id);
-          }
-        });
-
-        categoryGrid.appendChild(card);
-      });
-
-      const addCard = document.createElement("button");
-      addCard.type = "button";
-      addCard.className = "add-category-card";
-      addCard.setAttribute("aria-label", "Tambah bagian baru");
-      addCard.innerHTML = `
-        <span class="plus-icon">+</span>
-        <span class="add-label">Tambah<br/>Bagian</span>
-      `;
-      addCard.addEventListener("click", () => openCategoryEditor());
-      categoryGrid.appendChild(addCard);
-    }
-
-    function renderSummary() {
-      const allocated = getTotalAllocated();
-      const remaining = getRemaining();
-
-      totalSalaryEl.textContent = formatRupiah(state.salary);
-      totalAllocatedEl.textContent = formatRupiah(allocated);
-      totalRemainingEl.textContent = formatRupiah(remaining);
-
-      setDirectionClass(totalSalaryEl, state.salaryDirection);
-      setDirectionClass(totalAllocatedEl, state.allocatedDirection);
-      setDirectionClass(totalRemainingEl, state.remainingDirection);
-    }
-
-    function renderAll() {
-      renderCategories();
-      renderSummary();
-      if (activeCategoryId) renderModal();
-    }
-
-    function showToast(message) {
-      const toast = $("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-    }
-
-    function saveSalary() {
-      const newSalary = parseNumber(salaryInput.value);
-
-      if (!salaryInput.value.replace(/[^\d]/g, "")) {
-        showToast("Masukkan nominal gaji terlebih dahulu.");
-        salaryInput.focus();
-        return;
-      }
-
-      const previousSalary = state.salary;
-      state.salary = newSalary;
-
-      if (newSalary > previousSalary) {
-        state.salaryDirection = "up";
-        state.remainingDirection = "up";
-      } else if (newSalary < previousSalary) {
-        state.salaryDirection = "down";
-        state.remainingDirection = "down";
-      } else {
-        state.salaryDirection = "none";
-      }
-
-      const allocated = getTotalAllocated();
-      if (newSalary < allocated) {
-        showToast("Perhatian: total kategori sudah melebihi gaji.");
-      } else {
-        showToast("Total gaji tersimpan.");
-      }
-
-      salaryInput.value = formatInput(newSalary);
-      saveState();
-      renderAll();
-    }
-
-    function openModal(id) {
-      const cat = getCategory(id);
-      if (!cat) return;
-
-      activeCategoryId = id;
-      modalIcon.textContent = cat.icon;
-      modalName.textContent = cat.name;
-      customAmount.value = "";
-      renderModal();
-      overlay.classList.add("open");
-      overlay.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      overlay.classList.remove("open");
-      overlay.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      activeCategoryId = null;
-    }
-
-    function renderModal() {
-      const cat = getCategory(activeCategoryId);
-      if (!cat) {
-        closeModal();
-        return;
-      }
-
-      modalAmount.textContent = formatRupiah(cat.amount);
-      setDirectionClass(modalAmount, cat.direction);
-
-      denomGrid.innerHTML = "";
-      DENOMINATIONS.forEach((amount) => {
-        const row = document.createElement("div");
-        row.className = "denom-row";
-        row.innerHTML = `
-          <button class="step-btn minus" type="button" data-action="sub" data-amount="${amount}" aria-label="Kurangi ${formatRupiah(amount)}">−</button>
-          <span class="denom-value">${formatRupiah(amount)}</span>
-          <button class="step-btn plus" type="button" data-action="add" data-amount="${amount}" aria-label="Tambah ${formatRupiah(amount)}">+</button>
-        `;
-        denomGrid.appendChild(row);
-      });
-
-      historyList.innerHTML = "";
-      if (!cat.history.length) {
-        const empty = document.createElement("li");
-        empty.className = "history-empty";
-        empty.textContent = "Belum ada perubahan.";
-        historyList.appendChild(empty);
-      } else {
-        cat.history.slice(0, 6).forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "history-item";
-          const sign = item.delta > 0 ? "+" : "−";
-          li.innerHTML = `
-            <span>${item.time}</span>
-            <span class="delta ${item.delta > 0 ? "up" : "down"}">${sign}${formatRupiah(Math.abs(item.delta))}</span>
-          `;
-          historyList.appendChild(li);
-        });
-      }
-    }
-
-    function addHistory(id, delta) {
-      const cat = getCategory(id);
-      if (!cat) return;
-
-      const now = new Date();
-      const time = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      cat.history.unshift({ delta, time });
-      cat.history = cat.history.slice(0, 8);
-    }
-
-    function applyChange(id, delta) {
-      const cat = getCategory(id);
-      if (!cat || !delta) return;
-
-      const remainingBefore = state.salary - getTotalAllocated();
-
-      if (delta > 0 && delta > remainingBefore) {
-        showToast(`Sisa belum dibagi hanya ${formatRupiah(remainingBefore)}.`);
-        return;
-      }
-
-      if (delta < 0 && Math.abs(delta) > cat.amount) {
-        showToast("Nominal kategori tidak bisa kurang dari Rp 0.");
-        return;
-      }
-
-      cat.amount += delta;
-      cat.direction = delta > 0 ? "up" : "down";
-      addHistory(id, delta);
-
-      state.allocatedDirection = delta > 0 ? "up" : "down";
-      state.remainingDirection = delta > 0 ? "down" : "up";
-
-      saveState();
-      renderAll();
-
-      const card = document.querySelector(`.category-card[data-id="${id}"]`);
-      if (card) {
-        card.classList.remove("flash");
-        void card.offsetWidth;
-        card.classList.add("flash");
-      }
-
-      showToast(`${cat.name} ${delta > 0 ? "bertambah" : "berkurang"} ${formatRupiah(Math.abs(delta))}.`);
-    }
-
-    function renderIconPicker() {
-      iconPicker.innerHTML = "";
-      ICON_OPTIONS.forEach((icon) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = `icon-option ${icon === selectedIcon ? "selected" : ""}`;
-        button.dataset.icon = icon;
-        button.textContent = icon;
-        button.setAttribute("aria-label", `Ikon ${icon}`);
-        button.addEventListener("click", () => {
-          selectedIcon = icon;
-          renderIconPicker();
-        });
-        iconPicker.appendChild(button);
-      });
-    }
-
-    function openCategoryEditor(id = null) {
-      editingCategoryId = id;
-      const cat = id ? getCategory(id) : null;
-
-      categoryEditorHeading.textContent = cat ? "Edit Bagian" : "Tambah Bagian";
-      categoryEditorTitle.querySelector(".icon").textContent = cat ? "✎" : "➕";
-      categoryNameInput.value = cat ? cat.name : "";
-      selectedIcon = cat ? cat.icon : ICON_OPTIONS[0];
-
-      categoryEditorActions.classList.toggle("three", Boolean(cat));
-      if (cat) {
-        if (!deleteCategoryBtn.isConnected) categoryEditorActions.prepend(deleteCategoryBtn);
-      } else if (deleteCategoryBtn.isConnected) {
-        deleteCategoryBtn.remove();
-      }
-
-      renderIconPicker();
-      categoryOverlay.classList.add("open");
-      categoryOverlay.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-
-      setTimeout(() => categoryNameInput.focus(), 120);
-    }
-
-    function closeCategoryEditor() {
-      categoryOverlay.classList.remove("open");
-      categoryOverlay.setAttribute("aria-hidden", "true");
-      if (!overlay.classList.contains("open")) document.body.style.overflow = "";
-      editingCategoryId = null;
-    }
-
-    function saveCategory() {
-      const name = categoryNameInput.value.trim();
-
-      if (!name) {
-        showToast("Nama bagian tidak boleh kosong.");
-        categoryNameInput.focus();
-        return;
-      }
-
-      if (editingCategoryId) {
-        const cat = getCategory(editingCategoryId);
-        if (cat) {
-          cat.name = name;
-          cat.icon = selectedIcon;
-          showToast("Bagian berhasil diperbarui.");
-        }
-      } else {
-        state.categories.push(createCategory({ name, icon: selectedIcon }));
-        showToast(`Bagian "${name}" ditambahkan.`);
-      }
-
-      saveState();
-      renderAll();
-      closeCategoryEditor();
-    }
-
-    function deleteCategory() {
-      if (!editingCategoryId) return;
-
-      const cat = getCategory(editingCategoryId);
-      if (!cat) return;
-
-      const confirmed = window.confirm(`Hapus bagian "${cat.name}" beserta nominal dan riwayatnya?`);
-      if (!confirmed) return;
-
-      state.categories = state.categories.filter((item) => item.id !== editingCategoryId);
-      saveState();
-      renderAll();
-      closeCategoryEditor();
-      showToast("Bagian dihapus.");
-    }
-
-    function resetAll() {
-      const confirmed = window.confirm("Yakin ingin menghapus semua nominal, kategori, dan riwayat?");
-      if (!confirmed) return;
-
-      state = createDefaultState();
-      salaryInput.value = "";
-      saveState();
-      renderAll();
-      closeModal();
-      closeCategoryEditor();
-      showToast("Semua data sudah direset.");
-    }
-
-    function sharePage() {
-      const shareData = {
-        title: "Pembagian Gaji Bulanan",
-        text: "Atur pembagian gaji bulanan kamu dengan mudah.",
-        url: window.location.href
-      };
-
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href);
-        showToast("Link halaman disalin.");
-      } else {
-        showToast("Bagikan melalui menu browser.");
-      }
-    }
-
-    salaryInput.addEventListener("input", () => {
-      salaryInput.value = formatInput(salaryInput.value);
-    });
-
-    salaryInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") saveSalary();
-    });
-
-    $("saveSalaryBtn").addEventListener("click", saveSalary);
-    $("resetBtn").addEventListener("click", resetAll);
-    $("shareBtn").addEventListener("click", sharePage);
-    $("backBtn").addEventListener("click", () => {
-      if (window.history.length > 1) window.history.back();
-      else showToast("Kamu sudah berada di halaman utama.");
-    });
-
-    categoryGrid.addEventListener("click", (event) => {
-      const editButton = event.target.closest(".edit-cat-btn");
-      if (editButton) {
-        event.stopPropagation();
-        openCategoryEditor(editButton.dataset.editId);
-      }
-    });
-
-    denomGrid.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-action]");
-      if (!button || !activeCategoryId) return;
-
-      const amount = Number(button.dataset.amount);
-      const action = button.dataset.action;
-      applyChange(activeCategoryId, action === "add" ? amount : -amount);
-    });
-
-    customAmount.addEventListener("input", () => {
-      customAmount.value = formatInput(customAmount.value);
-    });
-
-    $("customAddBtn").addEventListener("click", () => {
-      const amount = parseNumber(customAmount.value);
-      if (!amount) {
-        showToast("Masukkan nominal yang valid.");
-        return;
-      }
-      applyChange(activeCategoryId, amount);
-      customAmount.value = "";
-    });
-
-    $("customSubBtn").addEventListener("click", () => {
-      const amount = parseNumber(customAmount.value);
-      if (!amount) {
-        showToast("Masukkan nominal yang valid.");
-        return;
-      }
-      applyChange(activeCategoryId, -amount);
-      customAmount.value = "";
-    });
-
-    $("editCategoryBtn").addEventListener("click", () => {
-      if (activeCategoryId) openCategoryEditor(activeCategoryId);
-    });
-
-    $("closeModalBtn").addEventListener("click", closeModal);
-    overlay.addEventListener("click", (event) => {
-      if (event.target === overlay) closeModal();
-    });
-
-    $("closeCategoryEditorBtn").addEventListener("click", closeCategoryEditor);
-    $("cancelCategoryBtn").addEventListener("click", closeCategoryEditor);
-    $("saveCategoryBtn").addEventListener("click", saveCategory);
-    deleteCategoryBtn.addEventListener("click", deleteCategory);
-    categoryNameInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") saveCategory();
-    });
-
-    categoryOverlay.addEventListener("click", (event) => {
-      if (event.target === categoryOverlay) closeCategoryEditor();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (categoryOverlay.classList.contains("open")) closeCategoryEditor();
-      else if (overlay.classList.contains("open")) closeModal();
-    });
-
-    salaryInput.value = state.salary ? formatInput(state.salary) : "";
-    renderAll();
-  </script>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="pembagian-gaji-v3";
+const DENOMS=[500,1000,2000,5000,10000,20000,50000,100000];
+const ICONS=["🧾","🍜","🚗","📄","🆘","🏥","🎓","🎮","🛒","💳","🏠","✈️","🎁","💊","🐱","👕"];
+const DEFAULT_CATS=[
+ {id:"tabungan",name:"Tabungan",icon:"🧾",isSavings:true},
+ {id:"makan",name:"Makan",icon:"🍜",isSavings:false},
+ {id:"transport",name:"Transport",icon:"🚗",isSavings:false},
+ {id:"tagihan",name:"Tagihan",icon:"📄",isSavings:false}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>"Rp "+Math.round(Number(n)||0).toLocaleString("id-ID");
+const num=v=>Number(String(v||"").replace(/[^\d]/g,""))||0;
+const fmtInput=v=>{const n=num(v);return n?n.toLocaleString("id-ID"):""};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+const shiftKey=(k,d)=>{const [y,m]=k.split("-").map(Number);const x=new Date(y,m-1+d,1);return monthKey(x)};
+const monthName=k=>{const [y,m]=k.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})};
+const dateName=iso=>{if(!iso)return "Belum diisi";const d=new Date(iso+"T00:00:00");return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+const sortedKeys=()=>Object.keys(state.months).sort();
+const prevKey=k=>{const keys=sortedKeys();const i=keys.indexOf(k);return i>0?keys[i-1]:null};
+
+function cat(data={}){return{id:data.id||`c_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name:data.name||"Bagian Baru",icon:data.icon||"🧾",isSavings:!!data.isSavings||/tabung/i.test(data.name||""),amount:Number(data.amount)||0,direction:data.direction||"none",history:Array.isArray(data.history)?data.history:[]}}
+function monthData(prev=null){return{payday:"",salary:0,carryover:0,salaryDirection:"none",allocatedDirection:"none",remainingDirection:"none",categories:prev?prev.categories.map(c=>({...c,amount:0,direction:"none",history:[]})):DEFAULT_CATS.map(cat)}}
+function defaultState(){const now=new Date();const k=monthKey(now);const m=monthData();return{activeMonth:k,months:{[k]:m}}}
+function migrate(raw){
+ if(raw&&raw.months&&raw.activeMonth)return raw;
+ const s=defaultState();
+ if(raw){const old=raw.categories||{};s.months[s.activeMonth]={...s.months[s.activeMonth],salary:raw.salary||0,categories:Array.isArray(old)?old.map(cat):DEFAULT_CATS.map(d=>cat({...d,...(old[d.id]||{})}))}}
+ return s;
+}
+function load(){try{return migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return defaultState()}}
+let state=load(),activeId=null,editingId=null,selectedIcon=ICONS[0],toastTimer;
+const m=()=>state.months[state.activeMonth];
+const allocated=x=>x.categories.reduce((a,c)=>a+c.amount,0);
+const remaining=x=>x.salary+x.carryover-allocated(x);
+const savings=x=>x.categories.filter(c=>c.isSavings).reduce((a,c)=>a+c.amount,0);
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2300)}
+function ensure(k){
+ if(state.months[k])return;
+ const pk=prevKey(k),prev=pk?state.months[pk]:null;
+ const data=monthData(prev);
+ if(prev)data.carryover=Math.max(0,remaining(prev));
+ state.months[k]=data;
+}
+function setDir(el,d){el.className="summary-value "+(d||"none")}
+function renderCats(){
+ const grid=$("categoryGrid");grid.innerHTML="";
+ m().categories.forEach(c=>{
+  const card=document.createElement("article");card.className="category-card";card.dataset.id=c.id;card.setAttribute("role","button");card.tabIndex=0;
+  card.innerHTML=`<button class="edit-cat-btn" data-edit="${c.id}" type="button">✎</button><span class="category-icon">${c.icon}</span><span class="category-name">${esc(c.name)}</span>${c.isSavings?'<span class="badge">Tabungan</span>':''}<span class="category-amount ${c.direction}">${fmt(c.amount)}</span>`;
+  card.onclick=e=>{if(e.target.closest(".edit-cat-btn"))return;openAmount(c.id)};
+  card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openAmount(c.id)}};
+  grid.appendChild(card);
+ });
+ const add=document.createElement("button");add.className="add-category-card";add.type="button";add.innerHTML='<span class="plus-icon">+</span><span class="add-label">Tambah<br>Bagian</span>';add.onclick=()=>openCategory();grid.appendChild(add);
+}
+function renderSummary(){
+ const x=m(),a=allocated(x),r=remaining(x);
+ $("totalSalary").textContent=fmt(x.salary);$("totalAllocated").textContent=fmt(a);$("totalRemaining").textContent=fmt(r);
+ setDir($("totalSalary"),x.salaryDirection);setDir($("totalAllocated"),x.allocatedDirection);setDir($("totalRemaining"),x.remainingDirection);
+ $("carryText").textContent=fmt(x.carryover);
+}
+function renderMain(){
+ $("monthInput").value=state.activeMonth;$("paydayInput").value=m().payday;$("salaryInput").value=m().salary?m().salary.toLocaleString("id-ID"):"";
+ renderCats();renderSummary();
+}
+function renderModal(){
+ const c=m().categories.find(x=>x.id===activeId);if(!c)return;
+ $("modalIcon").textContent=c.icon;$("modalName").textContent=c.name;$("modalAmount").textContent=fmt(c.amount);$("modalAmount").className="current-amount "+c.direction;
+ $("denomGrid").innerHTML=DENOMS.map(v=>`<div class="denom-row"><button class="step-btn minus" data-d="-${v}" type="button">−</button><span class="denom-value">${fmt(v)}</span><button class="step-btn plus" data-d="${v}" type="button">+</button></div>`).join("");
+}
+function openAmount(id){activeId=id;$("customAmount").value="";renderModal();$("amountOverlay").classList.add("open")}
+function closeAmount(){$("amountOverlay").classList.remove("open");activeId=null}
+function change(delta){
+ const x=m(),c=x.categories.find(v=>v.id===activeId);if(!c)return;
+ const before=remaining(x);
+ if(delta>0&&delta>before)return toast(`Sisa belum dibagi hanya ${fmt(before)}`);
+ if(delta<0&&Math.abs(delta)>c.amount)return toast("Nominal tidak bisa kurang dari Rp 0");
+ c.amount+=delta;c.direction=delta>0?"up":"down";
+ x.allocatedDirection=delta>0?"up":"down";x.remainingDirection=delta>0?"down":"up";
+ save();renderMain();renderModal();toast(`${c.name} ${delta>0?"bertambah":"berkurang"} ${fmt(Math.abs(delta))}`);
+}
+function renderIcons(){
+ $("iconPicker").innerHTML=ICONS.map(i=>`<button type="button" class="icon-option ${i===selectedIcon?"selected":""}" data-icon="${i}">${i}</button>`).join("");
+ $("iconPicker").querySelectorAll("button").forEach(b=>b.onclick=()=>{selectedIcon=b.dataset.icon;renderIcons()});
+}
+function openCategory(id=null){
+ editingId=id;const c=id?m().categories.find(x=>x.id===id):null;
+ $("categoryEditorTitle").textContent=c?"Edit Bagian":"Tambah Bagian";$("categoryNameInput").value=c?c.name:"";$("savingsCheck").checked=c?c.isSavings:false;selectedIcon=c?c.icon:ICONS[0];
+ $("categoryActions").className="editor-actions"+(c?" three":"");
+ if(c&&!$("deleteCatBtn")){const b=document.createElement("button");b.id="deleteCatBtn";b.className="editor-btn delete";b.textContent="Hapus";b.onclick=deleteCategory;$("categoryActions").prepend(b)}
+ if(!c&&$("deleteCatBtn"))$("deleteCatBtn").remove();
+ renderIcons();$("categoryOverlay").classList.add("open");setTimeout(()=>$("categoryNameInput").focus(),100);
+}
+function closeCategory(){$("categoryOverlay").classList.remove("open");editingId=null}
+function saveCategory(){
+ const name=$("categoryNameInput").value.trim();if(!name)return toast("Nama tidak boleh kosong");
+ const isSavings=$("savingsCheck").checked;
+ if(editingId){const c=m().categories.find(x=>x.id===editingId);Object.assign(c,{name,icon:selectedIcon,isSavings})}
+ else m().categories.push(cat({name,icon:selectedIcon,isSavings}));
+ save();renderMain();closeCategory();toast("Bagian tersimpan");
+}
+function deleteCategory(){
+ if(!editingId)return;const c=m().categories.find(x=>x.id===editingId);if(!confirm(`Hapus ${c.name}?`))return;
+ m().categories=m().categories.filter(x=>x.id!==editingId);save();renderMain();closeCategory();
+}
+function renderHistory(){
+ const x=m(),all=sortedKeys().map(k=>state.months[k]);
+ $("histSalary").textContent=fmt(x.salary);$("histRemaining").textContent=fmt(remaining(x));$("histSavings").textContent=fmt(all.reduce((a,v)=>a+savings(v),0));
+ $("carryMonthInput").value=state.activeMonth;$("carryInput").value=x.carryover?x.carryover.toLocaleString("id-ID"):"";
+ $("historyList").innerHTML=all.slice().reverse().map(k=>{
+  const v=state.months[k],r=remaining(v),sv=savings(v);
+  return `<article class="month-card"><div class="month-card-head"><div><div class="month-card-title">${monthName(k)}</div><div class="month-card-date">Gajian: ${dateName(v.payday)}</div></div><b style="color:${r<0?"#dc2626":"#15803d"}">${fmt(r)}</b></div>
+  <div class="month-grid">
+   <div><b>Gaji</b><span>${fmt(v.salary)}</span></div>
+   <div><b>Sisa lalu</b><span>${fmt(v.carryover)}</span></div>
+   <div><b>Terbagi</b><span>${fmt(allocated(v))}</span></div>
+   <div><b>Tabungan bulan ini</b><span>${fmt(sv)}</span></div>
+  </div><button class="month-open" data-open="${k}" type="button">Buka bulan ini</button></article>`;
+ }).join("");
+ $("historyList").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{state.activeMonth=b.dataset.open;ensure(state.activeMonth);save();location.hash="";renderMain()});
+}
+function route(){
+ const hist=location.hash==="#/riwayat";$("mainPage").hidden=hist;$("historyPage").hidden=!hist;$("pageTitle").textContent=hist?"Riwayat Bulanan":"Pembagian Gaji Bulanan";if(hist)renderHistory();
+}
+$("prevMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,-1);ensure(state.activeMonth);save();renderMain()};
+$("nextMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,1);ensure(state.activeMonth);save();renderMain();toast("Bulan baru dibuat; data bulan lama tetap ada")};
+$("monthInput").onchange=e=>{if(!e.target.value)return;state.activeMonth=e.target.value;ensure(state.activeMonth);save();renderMain()};
+$("paydayInput").onchange=e=>{m().payday=e.target.value;save()};
+$("salaryInput").oninput=e=>e.target.value=fmtInput(e.target.value);
+$("saveSalaryBtn").onclick=()=>{const v=num($("salaryInput").value);if(!$("salaryInput").value.replace(/[^\d]/g,""))return toast("Masukkan gaji");const old=m().salary;m().salary=v;m().salaryDirection=v>old?"up":v<old?"down":"none";m().remainingDirection=v>old?"up":v<old?"down":"none";save();renderMain();toast("Gaji tersimpan")};
+$("historyBtn").onclick=$("goHistory").onclick=()=>location.hash="#/riwayat";
+$("backBtn").onclick=()=>{if(location.hash==="#/riwayat")location.hash="";else history.back()};
+$("shareBtn").onclick=()=>{if(navigator.share)navigator.share({title:"Pembagian Gaji",url:location.href}).catch(()=>{});else{navigator.clipboard?.writeText(location.href);toast("Link disalin")}};
+$("resetBtn").onclick=()=>{if(confirm("Hapus semua data bulan dan kategori?")){localStorage.removeItem(KEY);state=defaultState();save();renderMain();toast("Data direset")}};
+$("denomGrid").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)change(Number(b.dataset.d))};
+$("customAmount").oninput=e=>e.target.value=fmtInput(e.target.value);
+$("addCustomBtn").onclick=()=>{const v=num($("customAmount").value);if(v)change(v)};
+$("subCustomBtn").onclick=()=>{const v=num($("customAmount").value);if(v)change(-v)};
+$("closeAmountBtn").onclick=closeAmount;$("amountOverlay").onclick=e=>{if(e.target===$("amountOverlay"))closeAmount()};
+$("editCategoryBtn").onclick=()=>openCategory(activeId);
+$("closeCategoryBtn").onclick=closeCategory;$("cancelCategoryBtn").onclick=closeCategory;$("saveCategoryBtn").onclick=saveCategory;
+$("categoryOverlay").onclick=e=>{if(e.target===$("categoryOverlay"))closeCategory()};
+$("saveCarryBtn").onclick=()=>{const k=$("carryMonthInput").value;if(!k)return;ensure(k);const v=num($("carryInput").value),old=state.months[k].carryover;state.months[k].carryover=v;state.months[k].remainingDirection=v>old?"up":v<old?"down":"none";save();renderHistory();renderMain();toast("Sisa bulan lalu tersimpan")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCategory();closeAmount()}});
+window.addEventListener("hashchange",route);
+ensure(state.activeMonth);renderMain();route();
+</script>
 </body>
 </html>
