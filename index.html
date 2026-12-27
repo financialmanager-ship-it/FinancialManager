@@ -1,423 +1,741 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pembagian Gaji Bulanan</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        body {
-            background: radial-gradient(circle at top left, #4158D0, #C850C0, #FFCC70);
-            min-height: 100vh;
-            padding: 16px;
-        }
-        .container {
-            max-width: 760px;
-            margin: 0 auto;
-            background: rgba(255,255,255,0.94);
-            backdrop-filter: blur(12px);
-            padding: 24px;
-            border-radius: 32px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-        }
-        h1 {
-            text-align: center;
-            background: linear-gradient(135deg, #4158D0, #C850C0);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 22px;
-            font-size: 26px;
-            font-weight:800;
-        }
-        .ringkasanUtama {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap:14px;
-            margin-bottom:22px;
-        }
-        .kotakRingkas {
-            background: linear-gradient(145deg, #4158D0, #C850C0);
-            color: white;
-            padding:18px;
-            border-radius:24px;
-            text-align:center;
-            box-shadow: 0 8px 20px rgba(65, 88, 208, 0.30);
-        }
-        .kotakRingkas h4 {
-            font-size:13px;
-            margin-bottom:6px;
-            opacity:0.9;
-            letter-spacing:0.5px;
-            text-transform: uppercase;
-        }
-        .kotakRingkas h2 {
-            font-size:22px;
-            font-weight:800;
-        }
-        .formGaji {
-            background: rgba(255,255,255,0.75);
-            padding:18px;
-            border-radius:24px;
-            margin-bottom:22px;
-            border: 1px solid rgba(65, 88, 208, 0.15);
-        }
-        .formGaji label {
-            font-weight:700;
-            display:block;
-            margin-bottom:10px;
-            color:#333;
-            font-size:15px;
-        }
-        .formGaji input {
-            width:100%;
-            padding:14px;
-            border: 1px solid #ddd;
-            border-radius:20px;
-            font-size:15px;
-            margin-bottom:14px;
-            transition:0.3s;
-            background: #fff;
-        }
-        .formGaji input:focus {
-            outline:none;
-            border-color:#4158D0;
-            box-shadow:0 0 0 4px rgba(65,88,208,0.18);
-        }
-        .formGaji button {
-            width:100%;
-            padding:14px;
-            background: linear-gradient(135deg, #4158D0, #C850C0);
-            color:white;
-            border:none;
-            border-radius:20px;
-            font-size:15px;
-            font-weight:700;
-            cursor:pointer;
-            transition:0.3s;
-            box-shadow:0 8px 20px rgba(65,88,208,0.25);
-        }
-        .formGaji button:hover {
-            transform: translateY(-3px);
-            box-shadow:0 12px 30px rgba(65,88,208,0.35);
-        }
-        .gridKategori {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap:14px;
-        }
-        .kotakKategori {
-            padding:22px 12px;
-            border-radius:28px;
-            text-align:center;
-            cursor:pointer;
-            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow:
-                0 10px 25px rgba(0,0,0,0.12),
-                inset 0 2px 0 rgba(255,255,255,0.45);
-            border: none;
-            position: relative;
-            overflow: hidden;
-        }
-        .kotakKategori::after {
-            content: "";
-            position: absolute;
-            inset: -3px;
-            background: linear-gradient(45deg, #4158D0, #C850C0, #FFCC70);
-            border-radius: inherit;
-            z-index: -1;
-            opacity:0;
-            transition:0.35s;
-        }
-        .kotakKategori:hover::after {
-            opacity:1;
-        }
-        .kotakKategori::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 60%);
-            transform: scale(0);
-            transition: transform 0.4s ease;
-        }
-        .kotakKategori:hover::before {
-            transform: scale(1);
-        }
-        .kotakKategori:hover {
-            transform: translateY(-6px) scale(1.04);
-            box-shadow:
-                0 20px 45px rgba(0,0,0,0.18),
-                inset 0 2px 0 rgba(255,255,255,0.45);
-        }
-        .kotakKategori:active {
-            transform: scale(0.93);
-            box-shadow:
-                0 5px 12px rgba(0,0,0,0.10),
-                inset 0 2px 0 rgba(255,255,255,0.45);
-        }
-        .kotakDefault {
-            background: linear-gradient(145deg, #E3F2FD, #90CAF9);
-        }
-        .kotakTambah {
-            background: linear-gradient(145deg, #E8F5E9, #81C784);
-        }
-        .kotakKurang {
-            background: linear-gradient(145deg, #FFEBEE, #E57373);
-        }
-        .namaKategori {
-            font-size:15px;
-            font-weight:800;
-            color:#1c1c1c;
-            margin-bottom:10px;
-            position: relative;
-            z-index: 2;
-        }
-        .nominalUang {
-            font-size:20px;
-            color:#283593;
-            font-weight:900;
-            position: relative;
-            z-index: 2;
-        }
-        /* Popup */
-        .overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.65);
-            backdrop-filter: blur(6px);
-            justify-content: center;
-            align-items: center;
-            z-index: 99;
-        }
-        .popup {
-            background: rgba(255,255,255,0.96);
-            backdrop-filter: blur(14px);
-            padding: 30px;
-            border-radius: 32px;
-            width: 400px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.30);
-        }
-        .popup h3 {
-            font-size:22px;
-            margin-bottom:20px;
-            color:#333;
-            font-weight:800;
-        }
-        .tombolTambah {
-            background: linear-gradient(145deg, #66BB6A, #43A047);
-            color:white;
-            border:none;
-            padding:12px 14px;
-            border-radius:20px;
-            cursor:pointer;
-            margin:5px;
-            font-size:14px;
-            font-weight:800;
-            transition:0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow:0 6px 16px rgba(102,187,106,0.25);
-        }
-        .tombolTambah:hover {
-            transform: translateY(-4px) scale(1.04);
-            box-shadow:0 10px 24px rgba(102,187,106,0.35);
-        }
-        .tombolTambah:active {
-            transform: scale(0.94);
-        }
-        .tombolKurang {
-            background: linear-gradient(145deg, #EF5350, #E53935);
-            color:white;
-            border:none;
-            padding:12px 14px;
-            border-radius:20px;
-            cursor:pointer;
-            margin:5px;
-            font-size:14px;
-            font-weight:800;
-            transition:0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow:0 6px 16px rgba(239,83,80,0.25);
-        }
-        .tombolKurang:hover {
-            transform: translateY(-4px) scale(1.04);
-            box-shadow:0 10px 24px rgba(239,83,80,0.35);
-        }
-        .tombolKurang:active {
-            transform: scale(0.94);
-        }
-        .tombolTutup {
-            background: linear-gradient(145deg, #78909C, #546E7A);
-            color:white;
-            border:none;
-            padding:14px;
-            border-radius:24px;
-            cursor:pointer;
-            width:100%;
-            margin-top:22px;
-            font-size:15px;
-            font-weight:800;
-            transition:0.3s;
-            box-shadow:0 6px 16px rgba(120,144,156,0.22);
-        }
-        .tombolTutup:hover {
-            transform: translateY(-3px);
-            box-shadow:0 10px 24px rgba(120,144,156,0.30);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembagian Gaji Bulanan</title>
+  <style>
+    :root {
+      --purple-1: #5148d8;
+      --purple-2: #8b35c9;
+      --purple-3: #d45aa8;
+      --blue: #1e3a8a;
+      --green: #15803d;
+      --red: #dc2626;
+      --ink: #20243a;
+      --muted: #74788f;
+      --card: rgba(255, 255, 255, 0.94);
+      --shadow: 0 18px 45px rgba(74, 43, 143, 0.22);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(255,255,255,.22), transparent 28%),
+        linear-gradient(160deg, #4d46d6 0%, #9137c8 38%, #d8669e 68%, #f6b36e 100%);
+      padding-bottom: 42px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(58,48,180,.96), rgba(83,49,190,.88));
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-left, .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: rgba(255,255,255,.14);
+      cursor: pointer;
+      font-size: 20px;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .icon-btn:hover { background: rgba(255,255,255,.24); transform: translateY(-1px); }
+    .icon-btn:active { transform: scale(.94); }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(17px, 4.6vw, 22px);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .share-btn {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 8px 6px;
+    }
+
+    .page {
+      width: min(100% - 24px, 560px);
+      margin: 24px auto 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 26px 20px 24px;
+      border: 1px solid rgba(255,255,255,.65);
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: #7c3aed;
+      font-size: clamp(24px, 6.4vw, 34px);
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .title .money-bag { font-size: .95em; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card {
+      min-height: 128px;
+      border-radius: 24px;
+      padding: 18px 8px 16px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(145deg, #5554d9, #9a3cc9);
+      box-shadow: 0 14px 28px rgba(105, 54, 196, .28);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .summary-label {
+      font-size: clamp(10px, 2.8vw, 13px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      opacity: .92;
+    }
+
+    .summary-value {
+      font-size: clamp(17px, 4.8vw, 25px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      word-break: break-word;
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .summary-value.up { color: #bbf7d0; }
+    .summary-value.down { color: #fecaca; }
+    .summary-value.none { color: #fff; }
+
+    .salary-box {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(124, 58, 237, .13);
+      border-radius: 24px;
+      padding: 20px 18px 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+      margin-bottom: 22px;
+    }
+
+    .salary-box label {
+      display: block;
+      font-size: clamp(15px, 4vw, 18px);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .salary-input-wrap { position: relative; }
+
+    .salary-input {
+      width: 100%;
+      border: 2px solid #e4e4ef;
+      border-radius: 999px;
+      background: #fff;
+      padding: 17px 22px;
+      font-size: clamp(16px, 4.4vw, 20px);
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .salary-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 5px rgba(139, 92, 246, .14);
+    }
+
+    .salary-input::placeholder { color: #9ca0b3; font-weight: 600; }
+
+    .save-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 999px;
+      padding: 17px 20px;
+      color: #fff;
+      font-size: clamp(16px, 4.3vw, 19px);
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(90deg, #4f46e5, #a83cc7);
+      box-shadow: 0 14px 28px rgba(112, 55, 205, .28);
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .save-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .save-btn:active { transform: scale(.985); }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .category-card {
+      min-width: 0;
+      border: 0;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(63, 52, 120, .13);
+      padding: 18px 6px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .category-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(63, 52, 120, .18); }
+    .category-card:active { transform: scale(.97); }
+
+    .category-icon {
+      font-size: clamp(24px, 7vw, 34px);
+      line-height: 1;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,.12));
+    }
+
+    .category-name {
+      font-size: clamp(12px, 3.4vw, 16px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .category-amount {
+      font-size: clamp(13px, 3.7vw, 18px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      color: var(--blue);
+      transition: color .22s ease, transform .22s ease;
+      word-break: break-word;
+      text-align: center;
+    }
+
+    .category-amount.up { color: var(--green); }
+    .category-amount.down { color: var(--red); }
+    .category-amount.none { color: var(--blue); }
+
+    .category-card.flash .category-amount { animation: amountPop .32s cubic-bezier(.34,1.56,.64,1); }
+
+    .hint {
+      margin: 18px 4px 0;
+      text-align: center;
+      color: #7b7f95;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .reset-row { text-align: center; margin-top: 14px; }
+    .reset-btn {
+      border: 0;
+      background: transparent;
+      color: #7c3aed;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .reset-btn:hover { background: rgba(124,58,237,.09); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(31, 22, 68, .52);
+      backdrop-filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+    }
+
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      width: min(100%, 470px);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 28px 70px rgba(25, 14, 65, .38);
+      transform: scale(.82) translateY(24px);
+      opacity: 0;
+    }
+
+    .overlay.open .modal { animation: modalPop .32s cubic-bezier(.34,1.56,.64,1) forwards; }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      color: #4c1d95;
+    }
+
+    .modal-title .icon { font-size: 28px; }
+
+    .close-btn {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #f3f0ff;
+      color: #6d28d9;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .current-box {
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(145deg, #f5f3ff, #fdf2f8);
+      margin-bottom: 18px;
+    }
+
+    .current-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #7c7f95;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .current-amount {
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 950;
+      letter-spacing: -.04em;
+      color: var(--blue);
+    }
+
+    .current-amount.up { color: var(--green); }
+    .current-amount.down { color: var(--red); }
+    .current-amount.none { color: var(--blue); }
+
+    .section-label {
+      margin: 16px 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #4b5563;
+    }
+
+    .denom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .denom-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 38px;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e8e4f5;
+      border-radius: 16px;
+      background: #fbfaff;
+      padding: 7px;
+    }
+
+    .denom-value {
+      text-align: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #3730a3;
+      white-space: nowrap;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .step-btn.plus {
+      color: #fff;
+      background: linear-gradient(145deg, #22c55e, #15803d);
+      box-shadow: 0 7px 14px rgba(22,163,74,.25);
+    }
+
+    .step-btn.minus {
+      color: #fff;
+      background: linear-gradient(145deg, #fb7185, #dc2626);
+      box-shadow: 0 7px 14px rgba(220,38,38,.22);
+    }
+
+    .step-btn:hover { filter: brightness(1.06); }
+    .step-btn:active { transform: scale(.9); }
+
+    .custom-row {
+      display: grid;
+      grid-template-columns: 1fr 92px 92px;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .custom-input {
+      width: 100%;
+      min-width: 0;
+      border: 2px solid #e4e4ef;
+      border-radius: 15px;
+      padding: 13px 14px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .custom-input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,.12); }
+
+    .custom-btn {
+      border: 0;
+      border-radius: 15px;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .custom-btn.add { background: #16a34a; }
+    .custom-btn.sub { background: #dc2626; }
+
+    .history {
+      margin-top: 16px;
+      border-top: 1px dashed #ddd6fe;
+      padding-top: 12px;
+    }
+
+    .history-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      max-height: 132px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #f8f7ff;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .history-item .delta.up { color: var(--green); }
+    .history-item .delta.down { color: var(--red); }
+    .history-empty { color: #8b8fa3; font-size: 13px; text-align: center; padding: 8px 0; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 80;
+      transform: translate(-50%, 20px) scale(.96);
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(31, 24, 68, .94);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 14px 34px rgba(0,0,0,.25);
+      transition: opacity .22s ease, transform .22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(.78) translateY(28px); }
+      70% { opacity: 1; transform: scale(1.035) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes amountPop {
+      0% { transform: scale(.82); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 430px) {
+      .page { width: min(100% - 16px, 560px); margin-top: 16px; }
+      .panel { padding: 22px 14px 18px; border-radius: 26px; }
+      .summary { gap: 8px; }
+      .summary-card { min-height: 112px; border-radius: 20px; padding: 14px 5px; }
+      .categories { gap: 8px; }
+      .category-card { border-radius: 20px; padding: 15px 4px 13px; }
+      .topbar { padding: 14px 14px; }
+      .share-btn span { display: none; }
+      .custom-row { grid-template-columns: 1fr 78px 78px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>💰 Pembagian Gaji Bulanan</h1>
-
-        <div class="ringkasanUtama">
-            <div class="kotakRingkas">
-                <h4>Total Gaji</h4>
-                <h2>Rp <span id="totalGaji">0</span></h2>
-            </div>
-            <div class="kotakRingkas">
-                <h4>Total Terbagi</h4>
-                <h2>Rp <span id="totalTerbagi">0</span></h2>
-            </div>
-            <div class="kotakRingkas">
-                <h4>Sisa Belum Dibagi</h4>
-                <h2>Rp <span id="sisaUang">0</span></h2>
-            </div>
-        </div>
-
-        <div class="formGaji">
-            <label>Masukkan Total Gaji Bulanan Kamu</label>
-            <input type="number" id="inputGaji" placeholder="Contoh: 4000000">
-            <button onclick="simpanGaji()">Simpan Total Gaji</button>
-        </div>
-
-        <div class="gridKategori">
-            <div id="kotakTabungan" class="kotakKategori" onclick="bukaPopup('tabungan')">
-                <div class="namaKategori">🧾 Tabungan</div>
-                <div class="nominalUang">Rp. <span id="nilaiTabungan">0</span></div>
-            </div>
-            <div id="kotakMakan" class="kotakKategori" onclick="bukaPopup('makan')">
-                <div class="namaKategori">🍜 Makan</div>
-                <div class="nominalUang">Rp. <span id="nilaiMakan">0</span></div>
-            </div>
-            <div id="kotakTransport" class="kotakKategori" onclick="bukaPopup('transport')">
-                <div class="namaKategori">🚗 Transport</div>
-                <div class="nominalUang">Rp. <span id="nilaiTransport">0</span></div>
-            </div>
-            <div id="kotakTagihan" class="kotakKategori" onclick="bukaPopup('tagihan')">
-                <div class="namaKategori">📄 Tagihan</div>
-                <div class="nominalUang">Rp. <span id="nilaiTagihan">0</span></div>
-            </div>
-        </div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali">‹</button>
+      <h1>Pembagian Gaji Bulanan</h1>
     </div>
-
-    <div class="overlay" id="popupOverlay">
-        <div class="popup">
-            <h3 id="judulPopup"></h3>
-            <button class="tombolTambah" onclick="ubah(500)">+500</button>
-            <button class="tombolTambah" onclick="ubah(1000)">+1.000</button>
-            <button class="tombolTambah" onclick="ubah(2000)">+2.000</button>
-            <button class="tombolTambah" onclick="ubah(5000)">+5.000</button>
-            <button class="tombolTambah" onclick="ubah(10000)">+10.000</button>
-            <button class="tombolTambah" onclick="ubah(20000)">+20.000</button>
-            <button class="tombolTambah" onclick="ubah(50000)">+50.000</button>
-            <button class="tombolTambah" onclick="ubah(100000)">+100.000</button>
-            <br><br>
-            <button class="tombolKurang" onclick="ubah(-500)">−500</button>
-            <button class="tombolKurang" onclick="ubah(-1000)">−1.000</button>
-            <button class="tombolKurang" onclick="ubah(-2000)">−2.000</button>
-            <button class="tombolKurang" onclick="ubah(-5000)">−5.000</button>
-            <button class="tombolKurang" onclick="ubah(-10000)">−10.000</button>
-            <button class="tombolKurang" onclick="ubah(-20000)">−20.000</button>
-            <button class="tombolKurang" onclick="ubah(-50000)">−50.000</button>
-            <button class="tombolKurang" onclick="ubah(-100000)">−100.000</button>
-            <button class="tombolTutup" onclick="tutupPopup()">Tutup</button>
-        </div>
+    <div class="topbar-actions">
+      <button class="share-btn" id="shareBtn" type="button">
+        <span aria-hidden="true">↗</span>
+        <span>Bagikan</span>
+      </button>
     </div>
+  </header>
 
-    <script>
-        let kategoriAktif = "";
-        let data = JSON.parse(localStorage.getItem("pembagianGajiTombolGlow")) || {
-            totalGaji: 0,
-            tabungan: 0,
-            makan: 0,
-            transport: 0,
-            tagihan: 0,
-            status: {
-                tabungan: "default",
-                makan: "default",
-                transport: "default",
-                tagihan: "default"
-            }
+  <main class="page">
+    <section class="panel">
+      <h2 class="title"><span class="money-bag">💰</span> Pembagian Gaji Bulanan</h2>
+
+      <div class="summary">
+        <div class="summary-card">
+          <div class="summary-label">Total Gaji</div>
+          <div class="summary-value none" id="totalSalary">Rp 0</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Total Terbagi</div>
+          <div class="summary-value none" id="totalAllocated">Rp 0</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Sisa Belum Dibagi</div>
+          <div class="summary-value none" id="totalRemaining">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="salary-box">
+        <label for="salaryInput">Masukkan Total Gaji Bulanan Kamu</label>
+        <div class="salary-input-wrap">
+          <input
+            class="salary-input"
+            id="salaryInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="Contoh: 4000000"
+            autocomplete="off"
+          />
+        </div>
+        <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
+      </div>
+
+      <div class="categories" id="categoryGrid"></div>
+
+      <p class="hint">Klik salah satu kategori untuk menambah atau mengurangi nominal. Warna hijau berarti bertambah, merah berarti berkurang, dan biru berarti belum ada perubahan.</p>
+
+      <div class="reset-row">
+        <button class="reset-btn" id="resetBtn" type="button">Reset semua data</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">
+          <span class="icon" id="modalIcon">📦</span>
+          <span id="modalName">Kategori</span>
+        </h3>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="current-box">
+        <div class="current-label">Nominal saat ini</div>
+        <div class="current-amount none" id="modalAmount">Rp 0</div>
+      </div>
+
+      <div class="section-label">Pilih nominal untuk tambah / kurang</div>
+      <div class="denom-grid" id="denomGrid"></div>
+
+      <div class="section-label">Atau masukkan nominal sendiri</div>
+      <div class="custom-row">
+        <input class="custom-input" id="customAmount" type="text" inputmode="numeric" placeholder="Contoh: 15000" autocomplete="off" />
+        <button class="custom-btn add" id="customAddBtn" type="button">Tambah</button>
+        <button class="custom-btn sub" id="customSubBtn" type="button">Kurang</button>
+      </div>
+
+      <div class="history">
+        <div class="section-label">Riwayat perubahan</div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "pembagian-gaji-bulanan-v1";
+    const DENOMINATIONS = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+
+    const CATEGORIES = [
+      { key: "tabungan", name: "Tabungan", icon: "🧾" },
+      { key: "makan", name: "Makan", icon: "🍜" },
+      { key: "transport", name: "Transport", icon: "🚗" },
+      { key: "tagihan", name: "Tagihan", icon: "📄" }
+    ];
+
+    const defaultState = {
+      salary: 0,
+      salaryDirection: "none",
+      allocatedDirection: "none",
+      remainingDirection: "none",
+      categories: {
+        tabungan: { amount: 0, direction: "none", history: [] },
+        makan: { amount: 0, direction: "none", history: [] },
+        transport: { amount: 0, direction: "none", history: [] },
+        tagihan: { amount: 0, direction: "none", history: [] }
+      }
+    };
+
+    let state = loadState();
+    let activeCategory = null;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    const categoryGrid = $("categoryGrid");
+    const salaryInput = $("salaryInput");
+    const totalSalaryEl = $("totalSalary");
+    const totalAllocatedEl = $("totalAllocated");
+    const totalRemainingEl = $("totalRemaining");
+
+    const overlay = $("modalOverlay");
+    const modalIcon = $("modalIcon");
+    const modalName = $("modalName");
+    const modalAmount = $("modalAmount");
+    const denomGrid = $("denomGrid");
+    const customAmount = $("customAmount");
+    const historyList = $("historyList");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          categories: {
+            ...defaultState.categories,
+            ...(parsed.categories || {})
+          }
         };
+      } catch (error) {
+        return structuredClone(defaultState);
+      }
+    }
 
-        function simpan() {
-            localStorage.setItem("pembagianGajiTombolGlow", JSON.stringify(data));
-        }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-        function simpanGaji() {
-            const gajiInput = document.getElementById("inputGaji").value;
-            if(gajiInput !== "") {
-                data.totalGaji = Number(gajiInput);
-                simpan();
-                tampilkanSemua();
-            }
-        }
+    function formatRupiah(number) {
+      return "Rp " + Math.round(number).toLocaleString("id-ID");
+    }
 
-        function bukaPopup(kategori) {
-            kategoriAktif = kategori;
-            const nama = {tabungan:"🧾 Tabungan", makan:"🍜 Makan", transport:"🚗 Transport", tagihan:"📄 Tagihan"};
-            document.getElementById("judulPopup").innerText = nama[kategori];
-            // ✅ DIPERBAIKI: display:flex, bukan flex tanpa display
-            document.getElementById("popupOverlay").style.display = "flex";
-        }
+    function parseNumber(value) {
+      const digits = String(value || "").replace(/[^\d]/g, "");
+      return digits ? Number(digits) : 0;
+    }
 
-        function tutupPopup() {
-            document.getElementById("popupOverlay").style.display = "none";
-        }
+    function formatInput(value) {
+      const number = parseNumber(value);
+      return number ? number.toLocaleString("id-ID") : "";
+    }
 
-        function ubah(jumlah) {
-            const lama = Number(data[kategoriAktif]);
-            const baru = lama + jumlah;
-            if(baru < 0) return;
+    function getTotalAllocated() {
+      return CATEGORIES.reduce((sum, cat) => sum + state.categories[cat.key].amount, 0);
+    }
 
-            data[kategoriAktif] = baru;
-            if(jumlah > 0) {
-                data.status[kategoriAktif] = "tambah";
-            } else {
-                data.status[kategoriAktif] = "kurang";
-            }
-            simpan();
-            tampilkanSemua();
-        }
+    function getRemaining() {
+      return state.salary - getTotalAllocated();
+    }
 
-        function tampilkanSemua() {
-            document.getElementById("totalGaji").innerText = data.totalGaji;
-            document.getElementById("nilaiTabungan").innerText = data.tabungan;
-            document.getElementById("nilaiMakan").innerText = data.makan;
-            document.getElementById("nilaiTransport").innerText = data.transport;
-            document.getElementById("nilaiTagihan").innerText = data.tagihan;
+    function setDirectionClass(element, direction) {
+      element.classList.remove("up", "down", "none");
+      element.classList.add(direction || "none");
+    }
 
-            const totalBagian = Number(data.tabungan) + Number(data.makan) + Number(data.transport) + Number(data.tagihan);
-            const sisa = Number(data.totalGaji) - totalBagian;
-
-            document.getElementById("totalTerbagi").innerText = totalBagian;
-            document.getElementById("sisaUang").innerText = sisa;
-
-            const kotak = ["tabungan","makan","transport","tagihan"];
-            kotak.forEach(b => {
-                const el = document.getElementById("kotak"+b.charAt(0).toUpperCase()+b.slice(1));
-                el.classList.remove("kotakDefault","kotakTambah","kotakKurang");
-                if(data.status[b] === "tambah") el.classList.add("kotakTambah");
-                else if(data.status[b] === "kurang") el.classList.add("kotakKurang");
-                else el.classList.add("kotak
+    function ren
