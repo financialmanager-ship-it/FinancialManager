@@ -19,6 +19,7 @@
 .month-bar input{text-align:center}.month-bar input:focus,.date-input:focus,.salary-input:focus,.custom-input:focus,.category-name-input:focus,.select-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.13)}
 .nav-btn{height:46px;border:0;border-radius:15px;background:#f1edff;color:#6d28d9;font-size:22px;font-weight:900;cursor:pointer}
 .date-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.field-label{display:block;font-size:12px;font-weight:900;color:#6b7280;margin:0 0 6px}
+.month-summary{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:18px;padding:13px 14px;margin-bottom:14px}.month-summary-title{font-size:13px;font-weight:950;color:#5b21b6;margin-bottom:9px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.summary-grid span{display:block;font-size:10px;color:#6b7280;font-weight:900;text-transform:uppercase}.summary-grid b{display:block;font-size:13px;color:#2e1065;margin-top:3px;word-break:break-word}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.summary-card{min-height:118px;border-radius:22px;padding:15px 7px;text-align:center;color:#fff;background:linear-gradient(145deg,#5554d9,#9a3cc9);box-shadow:0 14px 28px rgba(105,54,196,.28);display:flex;flex-direction:column;justify-content:center;gap:7px}.summary-label{font-size:clamp(9px,2.6vw,12px);font-weight:900;text-transform:uppercase;line-height:1.25;opacity:.92}.summary-value{font-size:clamp(15px,4.3vw,23px);font-weight:950;word-break:break-word}.up{color:#bbf7d0!important}.down{color:#fecaca!important}.none{color:#fff!important}
 .salary-box,.carry-box,.target-box{background:rgba(255,255,255,.8);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:18px;margin-bottom:16px}.salary-box label,.target-box>label{font-size:16px;font-weight:900;display:block;margin-bottom:12px}.salary-input{border-radius:999px;padding:16px 20px;font-size:18px}
 .target-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:950;color:#4c1d95;margin-bottom:10px}.target-head b{color:#6d28d9}.progress{height:13px;background:#e9e4f8;border-radius:999px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:999px;transition:width .3s}.target-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px;font-weight:850;color:#4b5563}.target-stats b{color:#166534}.target-stats .remain b{color:#b45309}
@@ -79,7 +80,7 @@
     </div>
 
     <div class="categories" id="categoryGrid"></div>
-    <p class="hint">Klik kategori untuk atur anggaran. Klik 📷 untuk catat pembayaran/foto. Kategori yang sudah terpakai 70%, 90%, atau 100% akan memberi peringatan otomatis.</p>
+    <p class="hint">Klik kategori untuk atur anggaran. Tombol − atau “Kurang” otomatis mencatat pengeluaran ke Uang Terpakai. Klik 📷 untuk catat pembayaran/foto.</p>
 
     <div class="section-label">⏰ Pengingat tagihan</div>
     <div class="bill-alert" id="billAlert" hidden></div>
@@ -286,7 +287,7 @@ function migrate(raw){
 function load(){try{return migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return defaultState()}}
 let state=load(),activeId=null,editingId=null,editingBillId=null,selectedIcon=ICONS[0],purchasePhoto="",toastTimer;
 const m=()=>state.months[state.activeMonth];
-const allocated=x=>x.categories.reduce((a,c)=>a+c.amount,0);
+const allocated=x=>x.categories.reduce((a,c)=>a+(Number(c.budget)||0),0);
 const remaining=x=>x.salary+x.carryover-allocated(x);
 const available=x=>Math.max(0,x.salary+x.carryover-(x.paid||0));
 const savings=x=>x.categories.filter(c=>c.isSavings).reduce((a,c)=>a+c.amount,0);
@@ -440,8 +441,19 @@ function change(delta){
  const x=m(),c=x.categories.find(v=>v.id===activeId);if(!c)return;
  if(delta>0&&delta>remaining(x))return toast(`Sisa belum dibagi hanya ${fmt(remaining(x))}`);
  if(delta<0&&Math.abs(delta)>c.amount)return toast("Nominal tidak bisa kurang dari Rp 0");
- c.amount+=delta;c.budget=Math.max(0,(c.budget||0)+delta);c.direction=delta>0?"up":"down";c.history.unshift({delta,time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})});
- x.allocatedDirection=delta>0?"up":"down";x.remainingDirection=delta>0?"down":"up";
+ const now=new Date(),time=now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),ts=now.getTime();
+ if(delta>0){
+  c.amount+=delta;c.budget=Math.max(0,(c.budget||0)+delta);c.direction="up";
+  c.history.unshift({delta,kind:"budget",time,ts});
+  x.allocatedDirection="up";x.remainingDirection="down";
+ }else{
+  const amount=Math.abs(delta),item="Pengeluaran "+c.name;
+  c.amount-=amount;c.direction="down";
+  const payment={amount,item,categoryId:c.id,categoryName:c.name,icon:c.icon,kind:"manual",time,ts};
+  x.paid=(x.paid||0)+amount;x.paidDirection="down";x.payments.unshift(payment);
+  c.history.unshift({delta:-amount,item,kind:"manual",time,ts});
+  x.remainingDirection="up";
+ }
  save();renderMain();renderModal();
 }
 function compressImage(file){
@@ -469,7 +481,7 @@ function savePurchase(){
  x.paid=(x.paid||0)+amount;x.paidDirection="down";x.payments.unshift(payment);
  c.amount-=amount;c.direction="down";
  c.history.unshift({delta:-amount,item,photo:purchasePhoto,kind:payment.kind,time,ts});
- x.allocatedDirection="down";x.remainingDirection="up";
+ x.remainingDirection="up";
  save();renderMain();if(activeId===id)renderModal();closePurchase();toast(`${item} tercatat sebagai pembayaran ${fmt(amount)}`);
 }
 function renderIcons(){
