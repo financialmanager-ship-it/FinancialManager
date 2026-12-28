@@ -19,8 +19,6 @@
 .month-bar input{text-align:center}.month-bar input:focus,.date-input:focus,.salary-input:focus,.custom-input:focus,.category-name-input:focus,.select-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.13)}
 .nav-btn{height:46px;border:0;border-radius:15px;background:#f1edff;color:#6d28d9;font-size:22px;font-weight:900;cursor:pointer}
 .date-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.field-label{display:block;font-size:12px;font-weight:900;color:#6b7280;margin:0 0 6px}
-.month-summary{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:18px;padding:13px 14px;margin-bottom:14px}.month-summary-title{font-size:13px;font-weight:950;color:#5b21b6;margin-bottom:9px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.summary-grid span{display:block;font-size:10px;color:#6b7280;font-weight:900;text-transform:uppercase}.summary-grid b{display:block;font-size:13px;color:#2e1065;margin-top:3px;word-break:break-word}
-.daily-box{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;border-radius:22px;padding:17px 18px;margin:0 0 16px;box-shadow:0 14px 28px rgba(37,99,235,.25)}.daily-days{font-size:15px;font-weight:950}.daily-safe{font-size:clamp(19px,5.2vw,25px);font-weight:950;margin-top:7px;line-height:1.25}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.summary-card{min-height:118px;border-radius:22px;padding:15px 7px;text-align:center;color:#fff;background:linear-gradient(145deg,#5554d9,#9a3cc9);box-shadow:0 14px 28px rgba(105,54,196,.28);display:flex;flex-direction:column;justify-content:center;gap:7px}.summary-label{font-size:clamp(9px,2.6vw,12px);font-weight:900;text-transform:uppercase;line-height:1.25;opacity:.92}.summary-value{font-size:clamp(15px,4.3vw,23px);font-weight:950;word-break:break-word}.up{color:#bbf7d0!important}.down{color:#fecaca!important}.none{color:#fff!important}
 .salary-box,.carry-box,.target-box{background:rgba(255,255,255,.8);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:18px;margin-bottom:16px}.salary-box label,.target-box>label{font-size:16px;font-weight:900;display:block;margin-bottom:12px}.salary-input{border-radius:999px;padding:16px 20px;font-size:18px}
 .target-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:950;color:#4c1d95;margin-bottom:10px}.target-head b{color:#6d28d9}.progress{height:13px;background:#e9e4f8;border-radius:999px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:999px;transition:width .3s}.target-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px;font-weight:850;color:#4b5563}.target-stats b{color:#166534}.target-stats .remain b{color:#b45309}
@@ -39,6 +37,7 @@
 .history-list{display:grid;gap:10px;margin-top:14px}.month-card{border:1px solid #e8e4f5;border-radius:20px;padding:15px;background:#fbfaff}.month-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.month-card-title{font-weight:950;color:#4c1d95;font-size:16px}.month-card-date{font-size:12px;color:#7b7f95;font-weight:800}.month-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.month-grid div{background:#fff;border-radius:12px;padding:9px}.month-grid b{display:block;color:#6b7280;font-size:10px;text-transform:uppercase;margin-bottom:3px}.month-grid span{font-weight:950}.month-open{width:100%;margin-top:10px;border:0;border-radius:12px;background:#ede9fe;color:#6d28d9;font-weight:950;padding:10px;cursor:pointer}
 .photo-preview{width:100%;min-height:150px;border:2px dashed #c4b5fd;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:#faf5ff;color:#6d28d9;font-weight:900;margin-bottom:12px}.photo-preview img{width:100%;max-height:240px;object-fit:cover}.history-item{display:flex;gap:9px;align-items:center;background:#f8f7ff;border-radius:13px;padding:8px 10px;font-size:12px;font-weight:850}.history-item img{width:42px;height:42px;border-radius:10px;object-fit:cover}.payment-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#f3f0ff;font-size:20px;flex:0 0 auto}.history-main{flex:1;min-width:0}.history-main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-main small{color:#7b7f95}.history-delta{white-space:nowrap}.history-delta.up{color:#15803d}.history-delta.down{color:#dc2626}.payment-box{background:rgba(255,255,255,.82);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:16px;margin:16px 0}.payment-box .carry-line{margin-bottom:0}.payment-box .actions-row{margin-top:12px}.paid-card{cursor:pointer}.paid-card:active{transform:scale(.98)}
 .toast{position:fixed;left:50%;bottom:22px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(31,24,68,.95);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:850;max-width:calc(100vw - 32px);text-align:center;transition:.22s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.atm-float{position:fixed;right:14px;bottom:18px;z-index:40;width:58px;height:72px;border-radius:15px;border:1px solid rgba(255,255,255,.42);background:linear-gradient(150deg,rgba(30,58,138,.42),rgba(124,58,237,.34));backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 10px 24px rgba(30,27,75,.24);padding:7px 7px 6px;cursor:grab;touch-action:none;user-select:none;display:flex;flex-direction:column;gap:5px;transition:transform .18s,box-shadow .18s}.atm-float:active{cursor:grabbing;transform:scale(.96)}.atm-float.dragging{transition:none;box-shadow:0 16px 34px rgba(30,27,75,.34)}.atm-screen{height:20px;border-radius:5px;background:rgba(187,247,208,.72);border:1px solid rgba(255,255,255,.35);color:#14532d;font-size:8px;font-weight:950;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}.atm-keys{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.atm-keys i{border-radius:2px;background:rgba(255,255,255,.42);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}.atm-label{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:950;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);opacity:.86;pointer-events:none}
 @media(max-width:430px){.page{width:min(100% - 16px,580px);margin-top:16px}.panel{padding:21px 13px}.summary-card{min-height:108px}.categories{gap:8px}.category-card,.add-category-card{border-radius:19px;padding:14px 4px}.add-category-card{min-height:132px}.topbar{padding:14px}.share-btn span{display:none}.custom-row{grid-template-columns:1fr 76px 76px}.editor-actions.three{grid-template-columns:1fr 1fr}.editor-actions.three .delete{grid-column:1/-1}.target-stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -64,20 +63,6 @@
       <div><label class="field-label">Sisa bulan lalu</label><div class="carry-line" style="margin:0;height:46px"><span id="carryText">Rp 0</span><button class="link-btn" id="goHistory" type="button">Atur</button></div></div>
     </div>
 
-    <div class="month-summary">
-      <div class="month-summary-title">📊 Ringkasan Bulan <span id="summaryMonth">-</span></div>
-      <div class="summary-grid">
-        <div><span>Total Gaji</span><b id="sumSalary">Rp 0</b></div>
-        <div><span>Total Habis</span><b id="sumPaid">Rp 0</b></div>
-        <div><span>Sisa Akhir</span><b id="sumFinal">Rp 0</b></div>
-      </div>
-    </div>
-
-    <div class="daily-box">
-      <div class="daily-days" id="daysText">📅 Isi tanggal gajian untuk menghitung sisa hari.</div>
-      <div class="daily-safe" id="safeText">💵 Batas pengeluaran aman per hari: Rp 0</div>
-    </div>
-
     <div class="summary">
       <div class="summary-card"><div class="summary-label">Total Gaji</div><div class="summary-value none" id="totalSalary">Rp 0</div></div>
       <div class="summary-card"><div class="summary-label">Total Terbagi</div><div class="summary-value none" id="totalAllocated">Rp 0</div></div>
@@ -88,16 +73,6 @@
       <label for="salaryInput">Masukkan Total Gaji Bulanan Kamu</label>
       <input class="salary-input" id="salaryInput" type="text" inputmode="numeric" placeholder="Contoh: 4000000">
       <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
-    </div>
-
-    <div class="target-box">
-      <div class="target-head"><span>🎯 Target Tabungan Bulan Ini</span><b id="targetText">Rp 0</b></div>
-      <input class="salary-input" id="targetInput" type="text" inputmode="numeric" placeholder="Contoh: 2000000">
-      <div class="progress"><i id="targetBar"></i></div>
-      <div class="target-stats">
-        <div>✅ Terkumpul: <b id="savedText">Rp 0</b> (<b id="targetPct">0%</b>)</div>
-        <div class="remain">⏳ Sisa perlu dikumpulkan: <b id="targetRemain">Rp 0</b></div>
-      </div>
     </div>
 
     <div class="categories" id="categoryGrid"></div>
@@ -131,6 +106,15 @@
       <div class="summary-card"><div class="summary-label">Gaji Bulan Ini</div><div class="summary-value" id="histSalary">Rp 0</div></div>
       <div class="summary-card"><div class="summary-label">Uang Terpakai</div><div class="summary-value" id="histPaid">Rp 0</div></div>
       <div class="summary-card"><div class="summary-label">Tabungan Terkumpul</div><div class="summary-value" id="histSavings">Rp 0</div></div>
+    </div>
+    <div class="target-box">
+      <div class="target-head"><span>🎯 Target Tabungan Tahunan <span id="annualYearLabel"></span></span><b id="annualTargetText">Rp 0</b></div>
+      <input class="salary-input" id="annualTargetInput" type="text" inputmode="numeric" placeholder="Contoh: 20000000">
+      <div class="progress"><i id="annualTargetBar"></i></div>
+      <div class="target-stats">
+        <div>✅ Terkumpul tahun ini: <b id="annualSavedText">Rp 0</b> (<b id="annualPct">0%</b>)</div>
+        <div class="remain">⏳ Sisa target: <b id="annualRemain">Rp 0</b></div>
+      </div>
     </div>
     <div class="carry-box">
       <label class="field-label" for="carryMonthInput">Pilih bulan</label>
@@ -229,6 +213,12 @@
   </div>
 </div>
 
+<div class="atm-float" id="atmFloat" role="button" tabindex="0" aria-label="Buka halaman utama pembagian gaji">
+  <span class="atm-label">Buka aplikasi</span>
+  <div class="atm-screen" id="atmScreen">Rp 0</div>
+  <div class="atm-keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -256,7 +246,7 @@ const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const dayDiff=iso=>{if(!iso)return null;const due=new Date(iso+"T00:00:00");return Math.round((due-todayStart())/86400000)};
 
 function cat(data={}){return{id:data.id||`c_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name:data.name||"Bagian Baru",icon:data.icon||"🧾",isSavings:!!data.isSavings||/tabung/i.test(data.name||""),budget:Number(data.budget)||0,amount:Number(data.amount)||0,direction:data.direction||"none",history:Array.isArray(data.history)?data.history:[]}}
-function monthData(prev=null){return{payday:"",salary:0,carryover:0,paid:0,payments:[],savingsTarget:0,bills:[],salaryDirection:"none",allocatedDirection:"none",remainingDirection:"none",paidDirection:"none",categories:prev?prev.categories.map(c=>({...c,amount:0,direction:"none",history:[]})):DEFAULT_CATS.map(cat)}}
+function monthData(prev=null){return{payday:"",salary:0,carryover:0,paid:0,payments:[],bills:[],salaryDirection:"none",allocatedDirection:"none",remainingDirection:"none",paidDirection:"none",categories:prev?prev.categories.map(c=>({...c,amount:0,direction:"none",history:[]})):DEFAULT_CATS.map(cat)}}
 function normalizeMonth(v){
  const base=monthData();
  let payments=Array.isArray(v?.payments)?v.payments:[];
@@ -268,11 +258,11 @@ function normalizeMonth(v){
  });
  if(!payments.length){categories.forEach(c=>c.history.forEach(h=>{if(h.kind==="purchase"&&h.delta<0)payments.push({amount:Math.abs(h.delta),item:h.item,photo:h.photo,categoryId:c.id,categoryName:c.name,icon:c.icon,time:h.time,ts:h.ts})}))}
  const paid=Number(v?.paid)||payments.reduce((a,p)=>a+(Number(p.amount)||0),0);
- return{...base,...(v||{}),categories,payments,paid,savingsTarget:Number(v?.savingsTarget)||0,bills:Array.isArray(v?.bills)?v.bills:[]};
+ return{...base,...(v||{}),categories,payments,paid,bills:Array.isArray(v?.bills)?v.bills:[]};
 }
-function defaultState(){const k=monthKey(new Date());return{activeMonth:k,months:{[k]:monthData()}}}
+function defaultState(){const k=monthKey(new Date());return{activeMonth:k,annualTargets:{},months:{[k]:monthData()}}}
 function migrate(raw){
- if(raw&&raw.months&&raw.activeMonth){raw.months=Object.fromEntries(Object.entries(raw.months).map(([k,v])=>[k,normalizeMonth(v)]));return raw}
+ if(raw&&raw.months&&raw.activeMonth){raw.months=Object.fromEntries(Object.entries(raw.months).map(([k,v])=>[k,normalizeMonth(v)]));raw.annualTargets=raw.annualTargets||{};return raw}
  const s=defaultState();
  if(raw){const old=raw.categories||{};s.months[s.activeMonth]={...s.months[s.activeMonth],salary:raw.salary||0,categories:Array.isArray(old)?old.map(cat):DEFAULT_CATS.map(d=>cat({...d,...(old[d.id]||{})}))}}
  return s;
@@ -285,29 +275,23 @@ const remaining=x=>x.salary+x.carryover-allocated(x);
 const available=x=>Math.max(0,x.salary+x.carryover-(x.paid||0));
 const savings=x=>x.categories.filter(c=>c.isSavings).reduce((a,c)=>a+c.amount,0);
 const usedOf=(x,c)=>x.payments.filter(p=>p.categoryId===c.id).reduce((a,p)=>a+(Number(p.amount)||0),0);
+const activeYear=()=>state.activeMonth.split("-")[0];
+const annualSavings=year=>Object.entries(state.months).filter(([k])=>k.startsWith(year+"-")).reduce((a,[,v])=>a+savings(v),0);
+const annualTarget=year=>Number(state.annualTargets?.[year])||0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("Penyimpanan penuh: foto terlalu besar. Coba foto lebih kecil.")}}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2400)}
 function ensure(k){if(state.months[k])return;const pk=prevKey(k),prev=pk?state.months[pk]:null,data=monthData(prev);if(prev)data.carryover=Math.max(0,remaining(prev));state.months[k]=data}
 function setDir(el,d){el.className="summary-value "+(d||"none")}
 
-function renderMonthSummary(){
- const x=m(),final=available(x);
- $("summaryMonth").textContent=monthName(state.activeMonth);
- $("sumSalary").textContent=fmt(x.salary);$("sumPaid").textContent=fmt(x.paid||0);$("sumFinal").textContent=fmt(final);
-}
-function renderDaily(){
- const x=m(),d=dayDiff(x.payday),money=available(x);
- if(d===null){$("daysText").textContent="📅 Isi tanggal gajian untuk menghitung sisa hari.";$("safeText").textContent="💵 Batas pengeluaran aman per hari: Rp 0";return}
- if(d<0){$("daysText").textContent="📅 Tanggal gajian bulan ini sudah lewat.";$("safeText").textContent=`💵 Uang tersisa: ${fmt(money)}`;return}
- if(d===0){$("daysText").textContent="📅 Hari ini adalah tanggal gajian.";$("safeText").textContent=`💵 Uang tersedia hari ini: ${fmt(money)}`;return}
- $("daysText").textContent=`📅 Sisa ${d} hari lagi menuju gajian`;
- $("safeText").textContent=`💵 Batas pengeluaran aman per hari: ${fmt(money/d)}`;
-}
-function renderTarget(){
- const x=m(),target=x.savingsTarget||0,saved=savings(x),pct=target?Math.min(100,saved/target*100):0;
- $("targetInput").value=target?target.toLocaleString("id-ID"):"";
- $("targetText").textContent=fmt(target);$("savedText").textContent=fmt(saved);$("targetPct").textContent=(target?Math.round(saved/target*100):0)+"%";
- $("targetRemain").textContent=fmt(Math.max(0,target-saved));$("targetBar").style.width=pct+"%";
+function renderAnnualTarget(){
+ const year=activeYear(),target=annualTarget(year),saved=annualSavings(year),pct=target?Math.min(100,saved/target*100):0;
+ $("annualYearLabel").textContent=year;
+ $("annualTargetInput").value=target?target.toLocaleString("id-ID"):"";
+ $("annualTargetText").textContent=fmt(target);
+ $("annualSavedText").textContent=fmt(saved);
+ $("annualPct").textContent=(target?Math.round(saved/target*100):0)+"%";
+ $("annualRemain").textContent=fmt(Math.max(0,target-saved));
+ $("annualTargetBar").style.width=pct+"%";
 }
 function categoryWarning(c,used){
  const budget=c.budget||0,ratio=budget?used/budget:0;
@@ -358,7 +342,9 @@ function renderBills(){
  }).join(""):'<p class="hint">Belum ada tagihan. Tambahkan tagihan untuk mendapat pengingat 7 hari sebelum jatuh tempo.</p>';
  $("billList").querySelectorAll("[data-del-bill]").forEach(btn=>btn.onclick=()=>deleteBill(btn.dataset.delBill));
 }
-function renderMain(){$("monthInput").value=state.activeMonth;$("paydayInput").value=m().payday;$("salaryInput").value=m().salary?m().salary.toLocaleString("id-ID"):"";renderMonthSummary();renderDaily();renderTarget();renderCats();renderSummary();renderPayments();renderBills()}
+function compactMoney(n){n=Number(n)||0;if(Math.abs(n)>=1e9)return"Rp "+(n/1e9).toFixed(1).replace(".",",")+"M";if(Math.abs(n)>=1e6)return"Rp "+(n/1e6).toFixed(1).replace(".",",")+"jt";if(Math.abs(n)>=1e3)return"Rp "+Math.round(n/1e3)+"rb";return fmt(n)}
+function renderAtm(){const el=$("atmScreen");if(el)el.textContent=compactMoney(available(m()));}
+function renderMain(){$("monthInput").value=state.activeMonth;$("paydayInput").value=m().payday;$("salaryInput").value=m().salary?m().salary.toLocaleString("id-ID"):"";renderCats();renderSummary();renderPayments();renderBills();renderAtm()}
 function historyHTML(c){
  if(!c.history.length)return '<div class="history-item"><div class="history-main"><b>Belum ada perubahan</b></div></div>';
  return c.history.slice(0,8).map(h=>{
@@ -456,6 +442,7 @@ function deleteBill(id){if(!confirm("Hapus tagihan ini?"))return;m().bills=m().b
 function renderHistory(){
  const x=m(),all=sortedKeys().map(k=>state.months[k]);
  $("histSalary").textContent=fmt(x.salary);$("histPaid").textContent=fmt(x.paid||0);$("histSavings").textContent=fmt(all.reduce((a,v)=>a+savings(v),0));
+ renderAnnualTarget();
  $("carryMonthInput").value=state.activeMonth;$("carryInput").value=x.carryover?x.carryover.toLocaleString("id-ID"):"";
  const payments=x.payments||[];
  $("paymentHistoryList").innerHTML=payments.length?payments.map(paymentHTML).join(""):'<p class="hint">Belum ada pembayaran. Klik “Catat Pembayaran” di halaman utama.</p>';
@@ -467,15 +454,15 @@ function renderHistory(){
  }).join("");
  $("historyList").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{state.activeMonth=b.dataset.open;ensure(state.activeMonth);save();location.hash="";renderMain()});
 }
-function route(){const hist=location.hash==="#/riwayat";$("mainPage").hidden=hist;$("historyPage").hidden=!hist;$("pageTitle").textContent=hist?"Riwayat Bulanan":"Pembagian Gaji Bulanan";if(hist)renderHistory()}
+function route(){const hist=location.hash==="#/riwayat";$("mainPage").hidden=hist;$("historyPage").hidden=!hist;$("pageTitle").textContent=hist?"Riwayat Bulanan":"Pembagian Gaji Bulanan";renderAtm();if(hist)renderHistory()}
 $("prevMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,-1);ensure(state.activeMonth);save();renderMain()};
 $("nextMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,1);ensure(state.activeMonth);save();renderMain();toast("Bulan baru dibuat; data lama tetap ada")};
 $("monthInput").onchange=e=>{if(!e.target.value)return;state.activeMonth=e.target.value;ensure(state.activeMonth);save();renderMain()};
-$("paydayInput").onchange=e=>{m().payday=e.target.value;save();renderDaily()};
+$("paydayInput").onchange=e=>{m().payday=e.target.value;save()};
 $("salaryInput").oninput=e=>e.target.value=fmtInput(e.target.value);
 $("saveSalaryBtn").onclick=()=>{const v=num($("salaryInput").value);if(!$("salaryInput").value.replace(/[^\d]/g,""))return toast("Masukkan gaji");const old=m().salary;m().salary=v;m().salaryDirection=v>old?"up":v<old?"down":"none";m().remainingDirection=v>old?"up":v<old?"down":"none";save();renderMain();toast("Gaji tersimpan")};
-$("targetInput").oninput=e=>e.target.value=fmtInput(e.target.value);
-$("targetInput").onchange=e=>{m().savingsTarget=num(e.target.value);save();renderTarget()};
+$("annualTargetInput").oninput=e=>e.target.value=fmtInput(e.target.value);
+$("annualTargetInput").onchange=e=>{const year=activeYear();state.annualTargets[year]=num(e.target.value);save();renderAnnualTarget()};
 $("historyBtn").onclick=$("goHistory").onclick=()=>location.hash="#/riwayat";
 $("backBtn").onclick=()=>{if(location.hash==="#/riwayat")location.hash="";else history.back()};
 $("shareBtn").onclick=()=>{if(navigator.share)navigator.share({title:"Pembagian Gaji",url:location.href}).catch(()=>{});else{navigator.clipboard?.writeText(location.href);toast("Link disalin")}};
@@ -498,7 +485,50 @@ $("billOverlay").onclick=e=>{if(e.target===$("billOverlay"))closeBill()};
 $("saveCarryBtn").onclick=()=>{const k=$("carryMonthInput").value;if(!k)return;ensure(k);const v=num($("carryInput").value),old=state.months[k].carryover;state.months[k].carryover=v;state.months[k].remainingDirection=v>old?"up":v<old?"down":"none";save();renderHistory();renderMain();toast("Sisa bulan lalu tersimpan")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBill();closeCategory();closePurchase();closeAmount()}});
 window.addEventListener("hashchange",route);
-ensure(state.activeMonth);renderMain();route();
+function initAtmFloat(){
+ const atm=$("atmFloat"),posKey="pembagian-gaji-atm-pos";
+ let drag=null;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function place(left,top){
+  const w=atm.offsetWidth,h=atm.offsetHeight;
+  left=clamp(left,6,window.innerWidth-w-6);
+  top=clamp(top,6,window.innerHeight-h-6);
+  atm.style.left=left+"px";atm.style.top=top+"px";atm.style.right="auto";atm.style.bottom="auto";
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem(posKey)||"null");
+  if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top))place(saved.left,saved.top);
+ }catch(e){}
+ atm.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,left:atm.offsetLeft,top:atm.offsetTop,moved:false};
+  atm.setPointerCapture(e.pointerId);atm.classList.add("dragging");
+ });
+ atm.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)>5||Math.abs(dy)>5)drag.moved=true;
+  if(drag.moved)place(drag.left+dx,drag.top+dy);
+ });
+ function finish(){
+  if(!drag)return;
+  atm.classList.remove("dragging");
+  if(drag.moved){
+   try{localStorage.setItem(posKey,JSON.stringify({left:atm.offsetLeft,top:atm.offsetTop}))}catch(err){}
+  }else{
+   location.hash="";
+   window.scrollTo({top:0,behavior:"smooth"});
+  }
+  drag=null;
+ }
+ atm.addEventListener("pointerup",finish);
+ atm.addEventListener("pointercancel",finish);
+ atm.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash="";window.scrollTo({top:0,behavior:"smooth"})}
+ });
+ window.addEventListener("resize",()=>place(atm.offsetLeft,atm.offsetTop));
+}
+ensure(state.activeMonth);renderMain();route();initAtmFloat();
 </script>
 </body>
 </html>
