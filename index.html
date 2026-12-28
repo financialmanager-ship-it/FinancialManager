@@ -19,24 +19,27 @@
 .month-bar input{text-align:center}.month-bar input:focus,.date-input:focus,.salary-input:focus,.custom-input:focus,.category-name-input:focus,.select-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.13)}
 .nav-btn{height:46px;border:0;border-radius:15px;background:#f1edff;color:#6d28d9;font-size:22px;font-weight:900;cursor:pointer}
 .date-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.field-label{display:block;font-size:12px;font-weight:900;color:#6b7280;margin:0 0 6px}
+.month-summary{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:18px;padding:13px 14px;margin-bottom:14px}.month-summary-title{font-size:13px;font-weight:950;color:#5b21b6;margin-bottom:9px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.summary-grid span{display:block;font-size:10px;color:#6b7280;font-weight:900;text-transform:uppercase}.summary-grid b{display:block;font-size:13px;color:#2e1065;margin-top:3px;word-break:break-word}
+.daily-box{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;border-radius:22px;padding:17px 18px;margin:0 0 16px;box-shadow:0 14px 28px rgba(37,99,235,.25)}.daily-days{font-size:15px;font-weight:950}.daily-safe{font-size:clamp(19px,5.2vw,25px);font-weight:950;margin-top:7px;line-height:1.25}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.summary-card{min-height:118px;border-radius:22px;padding:15px 7px;text-align:center;color:#fff;background:linear-gradient(145deg,#5554d9,#9a3cc9);box-shadow:0 14px 28px rgba(105,54,196,.28);display:flex;flex-direction:column;justify-content:center;gap:7px}.summary-label{font-size:clamp(9px,2.6vw,12px);font-weight:900;text-transform:uppercase;line-height:1.25;opacity:.92}.summary-value{font-size:clamp(15px,4.3vw,23px);font-weight:950;word-break:break-word}.up{color:#bbf7d0!important}.down{color:#fecaca!important}.none{color:#fff!important}
-.salary-box,.carry-box{background:rgba(255,255,255,.8);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:18px;margin-bottom:16px}.salary-box label{font-size:16px;font-weight:900;display:block;margin-bottom:12px}.salary-input{border-radius:999px;padding:16px 20px;font-size:18px}
+.salary-box,.carry-box,.target-box{background:rgba(255,255,255,.8);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:18px;margin-bottom:16px}.salary-box label,.target-box>label{font-size:16px;font-weight:900;display:block;margin-bottom:12px}.salary-input{border-radius:999px;padding:16px 20px;font-size:18px}
+.target-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:950;color:#4c1d95;margin-bottom:10px}.target-head b{color:#6d28d9}.progress{height:13px;background:#e9e4f8;border-radius:999px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:999px;transition:width .3s}.target-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px;font-weight:850;color:#4b5563}.target-stats b{color:#166534}.target-stats .remain b{color:#b45309}
 .save-btn,.primary-btn,.camera-btn{width:100%;margin-top:12px;border:0;border-radius:999px;padding:16px;color:#fff;font-size:17px;font-weight:950;cursor:pointer;background:linear-gradient(90deg,#4f46e5,#a83cc7);box-shadow:0 14px 28px rgba(112,55,205,.28)}.camera-btn{background:linear-gradient(90deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;gap:8px}
 .carry-line{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f5f3ff;border-radius:14px;padding:11px 13px;font-size:13px;font-weight:850;color:#5b21b6;margin-bottom:12px}.link-btn{border:0;background:transparent;color:#7c3aed;font-weight:950;cursor:pointer;padding:4px}
-.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-card,.add-category-card{position:relative;min-width:0;border-radius:22px;padding:17px 5px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.18s}.category-card{border:0;background:#fff;box-shadow:0 12px 28px rgba(63,52,120,.13);cursor:pointer}.category-card:hover,.add-category-card:hover{transform:translateY(-3px)}.add-category-card{border:2px dashed rgba(124,58,237,.42);background:rgba(255,255,255,.58);color:#7c3aed;min-height:126px;cursor:pointer}.plus-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6366f1,#a855f7);color:#fff;font-size:27px;font-weight:950}.add-label{font-size:12px;font-weight:950;text-align:center;line-height:1.25}
-.edit-cat-btn{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#f1edff;color:#6d28d9;cursor:pointer;z-index:2}.category-icon{font-size:28px}.category-name{font-size:13px;font-weight:950;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center;overflow-wrap:anywhere}.category-amount{font-size:14px;font-weight:950;color:var(--blue);text-align:center;word-break:break-word}.category-amount.up{color:var(--green)}.category-amount.down{color:var(--red)}.badge{font-size:9px;font-weight:950;color:#6d28d9;background:#ede9fe;border-radius:999px;padding:2px 6px}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-card,.add-category-card{position:relative;min-width:0;border-radius:22px;padding:17px 5px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.18s}.category-card{border:0;background:#fff;box-shadow:0 12px 28px rgba(63,52,120,.13);cursor:pointer}.category-card:hover,.add-category-card:hover{transform:translateY(-3px)}.category-card.warn-70{box-shadow:inset 0 0 0 2px #facc15,0 12px 28px rgba(63,52,120,.13)}.category-card.warn-90{box-shadow:inset 0 0 0 2px #f87171,0 12px 28px rgba(63,52,120,.13)}.category-card.warn-100{box-shadow:inset 0 0 0 2px #dc2626,0 12px 28px rgba(63,52,120,.13);background:#fff1f2}.add-category-card{border:2px dashed rgba(124,58,237,.42);background:rgba(255,255,255,.58);color:#7c3aed;min-height:136px;cursor:pointer}.plus-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6366f1,#a855f7);color:#fff;font-size:27px;font-weight:950}.add-label{font-size:12px;font-weight:950;text-align:center;line-height:1.25}
+.edit-cat-btn{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#f1edff;color:#6d28d9;cursor:pointer;z-index:2}.category-icon{font-size:28px}.category-name{font-size:13px;font-weight:950;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center;overflow-wrap:anywhere}.category-name.warn-70{color:#ca8a04}.category-name.warn-90,.category-name.warn-100{color:#dc2626}.category-amount{font-size:14px;font-weight:950;color:var(--blue);text-align:center;word-break:break-word}.category-amount.up{color:var(--green)}.category-amount.down{color:var(--red)}.cat-budget{font-size:9px;font-weight:900;color:#6b7280;text-align:center;line-height:1.2}.cat-warning{display:block;font-size:9px;font-weight:950;line-height:1.25;text-align:center}.cat-warning.warn-70{color:#a16207}.cat-warning.warn-90,.cat-warning.warn-100{color:#b91c1c}.badge{font-size:9px;font-weight:950;color:#6d28d9;background:#ede9fe;border-radius:999px;padding:2px 6px}
 .hint{text-align:center;color:#7b7f95;font-size:13px;line-height:1.55;margin:16px 4px}.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ghost-btn{border:0;border-radius:999px;padding:13px;background:#f1edff;color:#6d28d9;font-weight:950;cursor:pointer}.reset-btn{background:transparent;color:#7c3aed}
+.bill-alert{background:#fff7ed;border:2px solid #fb923c;color:#9a3412;border-radius:18px;padding:13px 14px;font-size:13px;font-weight:950;line-height:1.5;margin:12px 0}.bill-alert.overdue{background:#fef2f2;border-color:#ef4444;color:#991b1b}.bill-list{display:grid;gap:9px;margin:10px 0}.bill-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfaff;border:1px solid #e8e4f5;border-radius:16px;padding:12px 13px}.bill-item.urgent{background:#fff7ed;border-color:#fdba74}.bill-item.overdue{background:#fef2f2;border-color:#fca5a5}.bill-main b{display:block;font-size:13px}.bill-main small{display:block;color:#7b7f95;font-weight:850;margin-top:3px}.bill-right{text-align:right;white-space:nowrap}.bill-right b{display:block;font-size:13px;color:#b91c1c}.bill-right small{font-size:10px;font-weight:950;color:#6d28d9}.bill-del{border:0;background:#fee2e2;color:#b91c1c;border-radius:50%;width:28px;height:28px;cursor:pointer;font-weight:950;margin-left:6px}
 .overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(31,22,68,.52);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:.22s}.overlay.open{opacity:1;pointer-events:auto}.modal{width:min(100%,470px);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:28px;padding:23px 19px;box-shadow:0 28px 70px rgba(25,14,65,.38);transform:scale(.82) translateY(24px);opacity:0}.overlay.open .modal{animation:pop .32s cubic-bezier(.34,1.56,.64,1) forwards}@keyframes pop{to{opacity:1;transform:scale(1) translateY(0)}}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:15px}.modal-title{margin:0;color:#4c1d95;font-size:22px;font-weight:950;display:flex;gap:9px;align-items:center}.modal-actions{display:flex;gap:7px}.head-action,.close-btn{width:35px;height:35px;border:0;border-radius:50%;background:#f3f0ff;color:#6d28d9;font-size:18px;cursor:pointer}.close-btn{font-size:22px}
-.current-box{border-radius:20px;padding:15px;text-align:center;background:linear-gradient(145deg,#f5f3ff,#fdf2f8);margin-bottom:16px}.current-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c7f95;font-weight:950}.current-amount{font-size:30px;font-weight:950;color:var(--blue)}.current-amount.up{color:var(--green)}.current-amount.down{color:var(--red)}
+.current-box{border-radius:20px;padding:15px;text-align:center;background:linear-gradient(145deg,#f5f3ff,#fdf2f8);margin-bottom:16px}.current-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c7f95;font-weight:950}.current-amount{font-size:30px;font-weight:950;color:var(--blue)}.current-amount.up{color:var(--green)}.current-amount.down{color:var(--red)}.modal-budget{font-size:12px;font-weight:900;color:#6d28d9;margin-top:7px}
 .section-label{font-size:14px;font-weight:950;color:#4b5563;margin:15px 0 9px}.denom-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.denom-row{display:grid;grid-template-columns:36px 1fr 36px;gap:5px;align-items:center;border:1px solid #e8e4f5;border-radius:15px;background:#fbfaff;padding:6px}.denom-value{text-align:center;font-size:13px;font-weight:950;color:#3730a3;white-space:nowrap}.step-btn{height:36px;border:0;border-radius:12px;color:#fff;font-size:21px;font-weight:950;cursor:pointer}.plus{background:#16a34a}.minus{background:#dc2626}
 .custom-row{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;margin-top:11px}.custom-btn,.editor-btn{border:0;border-radius:14px;color:#fff;font-weight:950;padding:13px 14px;cursor:pointer}.custom-btn.add,.editor-btn.save{background:#16a34a}.custom-btn.sub,.editor-btn.delete{background:#dc2626}.editor-btn.cancel{background:#e5e7eb;color:#374151}.editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.editor-actions.three{grid-template-columns:1fr 1fr 1.15fr}.check-row{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:850;color:#4b5563;margin:13px 0}.check-row input{width:19px;height:19px;accent-color:#7c3aed}
 .icon-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.icon-option{aspect-ratio:1;border:2px solid #e8e4f5;border-radius:13px;background:#fbfaff;font-size:21px;cursor:pointer}.icon-option.selected{border-color:#7c3aed;background:#f3efff;box-shadow:0 0 0 3px rgba(124,58,237,.13)}
 .history-list{display:grid;gap:10px;margin-top:14px}.month-card{border:1px solid #e8e4f5;border-radius:20px;padding:15px;background:#fbfaff}.month-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.month-card-title{font-weight:950;color:#4c1d95;font-size:16px}.month-card-date{font-size:12px;color:#7b7f95;font-weight:800}.month-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.month-grid div{background:#fff;border-radius:12px;padding:9px}.month-grid b{display:block;color:#6b7280;font-size:10px;text-transform:uppercase;margin-bottom:3px}.month-grid span{font-weight:950}.month-open{width:100%;margin-top:10px;border:0;border-radius:12px;background:#ede9fe;color:#6d28d9;font-weight:950;padding:10px;cursor:pointer}
-.purchase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.purchase-card{background:#fff;border:1px solid #e8e4f5;border-radius:16px;overflow:hidden}.purchase-card img{width:100%;height:130px;object-fit:cover;display:block;background:#f3f0ff}.purchase-info{padding:9px}.purchase-info b{font-size:13px;display:block;line-height:1.25}.purchase-info span{font-size:12px;font-weight:950;color:#dc2626}.purchase-info small{display:block;color:#7b7f95;margin-top:3px}
 .photo-preview{width:100%;min-height:150px;border:2px dashed #c4b5fd;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:#faf5ff;color:#6d28d9;font-weight:900;margin-bottom:12px}.photo-preview img{width:100%;max-height:240px;object-fit:cover}.history-item{display:flex;gap:9px;align-items:center;background:#f8f7ff;border-radius:13px;padding:8px 10px;font-size:12px;font-weight:850}.history-item img{width:42px;height:42px;border-radius:10px;object-fit:cover}.payment-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#f3f0ff;font-size:20px;flex:0 0 auto}.history-main{flex:1;min-width:0}.history-main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-main small{color:#7b7f95}.history-delta{white-space:nowrap}.history-delta.up{color:#15803d}.history-delta.down{color:#dc2626}.payment-box{background:rgba(255,255,255,.82);border:1px solid rgba(124,58,237,.13);border-radius:22px;padding:16px;margin:16px 0}.payment-box .carry-line{margin-bottom:0}.payment-box .actions-row{margin-top:12px}.paid-card{cursor:pointer}.paid-card:active{transform:scale(.98)}
 .toast{position:fixed;left:50%;bottom:22px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(31,24,68,.95);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:850;max-width:calc(100vw - 32px);text-align:center;transition:.22s}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:430px){.page{width:min(100% - 16px,580px);margin-top:16px}.panel{padding:21px 13px}.summary-card{min-height:108px}.categories{gap:8px}.category-card,.add-category-card{border-radius:19px;padding:14px 4px}.add-category-card{min-height:118px}.topbar{padding:14px}.share-btn span{display:none}.custom-row{grid-template-columns:1fr 76px 76px}.editor-actions.three{grid-template-columns:1fr 1fr}.editor-actions.three .delete{grid-column:1/-1}.purchase-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.page{width:min(100% - 16px,580px);margin-top:16px}.panel{padding:21px 13px}.summary-card{min-height:108px}.categories{gap:8px}.category-card,.add-category-card{border-radius:19px;padding:14px 4px}.add-category-card{min-height:132px}.topbar{padding:14px}.share-btn span{display:none}.custom-row{grid-template-columns:1fr 76px 76px}.editor-actions.three{grid-template-columns:1fr 1fr}.editor-actions.three .delete{grid-column:1/-1}.target-stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -60,18 +63,51 @@
       <div><label class="field-label" for="paydayInput">Tanggal gajian</label><input class="date-input" type="date" id="paydayInput"></div>
       <div><label class="field-label">Sisa bulan lalu</label><div class="carry-line" style="margin:0;height:46px"><span id="carryText">Rp 0</span><button class="link-btn" id="goHistory" type="button">Atur</button></div></div>
     </div>
+
+    <div class="month-summary">
+      <div class="month-summary-title">📊 Ringkasan Bulan <span id="summaryMonth">-</span></div>
+      <div class="summary-grid">
+        <div><span>Total Gaji</span><b id="sumSalary">Rp 0</b></div>
+        <div><span>Total Habis</span><b id="sumPaid">Rp 0</b></div>
+        <div><span>Sisa Akhir</span><b id="sumFinal">Rp 0</b></div>
+      </div>
+    </div>
+
+    <div class="daily-box">
+      <div class="daily-days" id="daysText">📅 Isi tanggal gajian untuk menghitung sisa hari.</div>
+      <div class="daily-safe" id="safeText">💵 Batas pengeluaran aman per hari: Rp 0</div>
+    </div>
+
     <div class="summary">
       <div class="summary-card"><div class="summary-label">Total Gaji</div><div class="summary-value none" id="totalSalary">Rp 0</div></div>
       <div class="summary-card"><div class="summary-label">Total Terbagi</div><div class="summary-value none" id="totalAllocated">Rp 0</div></div>
       <div class="summary-card paid-card" id="paidCard" title="Klik untuk catat pembayaran"><div class="summary-label">Uang Terpakai</div><div class="summary-value none" id="totalPaid">Rp 0</div></div>
     </div>
+
     <div class="salary-box">
       <label for="salaryInput">Masukkan Total Gaji Bulanan Kamu</label>
       <input class="salary-input" id="salaryInput" type="text" inputmode="numeric" placeholder="Contoh: 4000000">
       <button class="save-btn" id="saveSalaryBtn" type="button">Simpan Total Gaji</button>
     </div>
+
+    <div class="target-box">
+      <div class="target-head"><span>🎯 Target Tabungan Bulan Ini</span><b id="targetText">Rp 0</b></div>
+      <input class="salary-input" id="targetInput" type="text" inputmode="numeric" placeholder="Contoh: 2000000">
+      <div class="progress"><i id="targetBar"></i></div>
+      <div class="target-stats">
+        <div>✅ Terkumpul: <b id="savedText">Rp 0</b> (<b id="targetPct">0%</b>)</div>
+        <div class="remain">⏳ Sisa perlu dikumpulkan: <b id="targetRemain">Rp 0</b></div>
+      </div>
+    </div>
+
     <div class="categories" id="categoryGrid"></div>
-    <p class="hint">Klik kategori untuk atur nominal. Klik 📷 untuk foto belanja; nominal akan otomatis berkurang dan tersimpan di riwayat. Data tiap bulan terpisah.</p>
+    <p class="hint">Klik kategori untuk atur anggaran. Klik 📷 untuk catat pembayaran/foto. Kategori yang sudah terpakai 70%, 90%, atau 100% akan memberi peringatan otomatis.</p>
+
+    <div class="section-label">⏰ Pengingat tagihan</div>
+    <div class="bill-alert" id="billAlert" hidden></div>
+    <div class="bill-list" id="billList"></div>
+    <button class="ghost-btn" id="addBillBtn" type="button" style="width:100%">+ Tambah Tagihan</button>
+
     <div class="payment-box">
       <div class="carry-line"><span>Total pembayaran / uang terpakai</span><b id="paidText">Rp 0</b></div>
       <div class="actions-row">
@@ -116,9 +152,13 @@
       <h3 class="modal-title"><span id="modalIcon">🧾</span><span id="modalName">Kategori</span></h3>
       <div class="modal-actions"><button class="head-action" id="editCategoryBtn" type="button">✎</button><button class="close-btn" id="closeAmountBtn" type="button">×</button></div>
     </div>
-    <div class="current-box"><div class="current-label">Nominal saat ini</div><div class="current-amount none" id="modalAmount">Rp 0</div></div>
+    <div class="current-box">
+      <div class="current-label">Sisa anggaran</div>
+      <div class="current-amount none" id="modalAmount">Rp 0</div>
+      <div class="modal-budget" id="modalBudget">Anggaran Rp 0 · Terpakai Rp 0</div>
+    </div>
     <button class="camera-btn" id="cameraBtn" type="button">📷 Catat Pembayaran / Foto Barang</button>
-    <div class="section-label">Pilih nominal</div>
+    <div class="section-label">Tambah / kurangi anggaran</div>
     <div class="denom-grid" id="denomGrid"></div>
     <div class="section-label">Nominal sendiri</div>
     <div class="custom-row">
@@ -158,12 +198,33 @@
     </div>
     <label class="field-label" for="categoryNameInput">Nama bagian</label>
     <input class="category-name-input" id="categoryNameInput" maxlength="30" placeholder="Contoh: Dana Darurat">
+    <label class="field-label" for="budgetInput" style="margin-top:13px">Anggaran awal</label>
+    <input class="category-name-input" id="budgetInput" type="text" inputmode="numeric" placeholder="Contoh: 1000000">
     <label class="check-row"><input type="checkbox" id="savingsCheck"> Hitung sebagai tabungan terkumpul</label>
     <div class="section-label">Pilih ikon</div>
     <div class="icon-picker" id="iconPicker"></div>
     <div class="editor-actions" id="categoryActions">
       <button class="editor-btn cancel" id="cancelCategoryBtn" type="button">Batal</button>
       <button class="editor-btn save" id="saveCategoryBtn" type="button">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="billOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 class="modal-title">⏰ <span id="billEditorTitle">Tambah Tagihan</span></h3>
+      <button class="close-btn" id="closeBillBtn" type="button">×</button>
+    </div>
+    <label class="field-label" for="billNameInput">Nama tagihan</label>
+    <input class="category-name-input" id="billNameInput" maxlength="50" placeholder="Contoh: Listrik, WiFi, Cicilan">
+    <label class="field-label" for="billAmountInput" style="margin-top:13px">Nominal</label>
+    <input class="salary-input" id="billAmountInput" type="text" inputmode="numeric" placeholder="Contoh: 135000">
+    <label class="field-label" for="billDueInput" style="margin-top:13px">Tanggal jatuh tempo</label>
+    <input class="date-input" id="billDueInput" type="date">
+    <div class="editor-actions">
+      <button class="editor-btn cancel" id="cancelBillBtn" type="button">Batal</button>
+      <button class="editor-btn save" id="saveBillBtn" type="button">Simpan Tagihan</button>
     </div>
   </div>
 </div>
@@ -175,10 +236,10 @@ const KEY="pembagian-gaji-v4";
 const DENOMS=[500,1000,2000,5000,10000,20000,50000,100000];
 const ICONS=["🧾","🍜","🚗","📄","🆘","🏥","🎓","🎮","🛒","💳","🏠","✈️","🎁","💊","🐱","👕"];
 const DEFAULT_CATS=[
- {id:"tabungan",name:"Tabungan",icon:"🧾",isSavings:true},
- {id:"makan",name:"Makan",icon:"🍜",isSavings:false},
- {id:"transport",name:"Transport",icon:"🚗",isSavings:false},
- {id:"tagihan",name:"Tagihan",icon:"📄",isSavings:false}
+ {id:"tabungan",name:"Tabungan",icon:"🧾",isSavings:true,budget:0},
+ {id:"makan",name:"Makan",icon:"🍜",isSavings:false,budget:0},
+ {id:"transport",name:"Transport",icon:"🚗",isSavings:false,budget:0},
+ {id:"tagihan",name:"Tagihan",icon:"📄",isSavings:false,budget:0}
 ];
 const $=id=>document.getElementById(id);
 const fmt=n=>"Rp "+Math.round(Number(n)||0).toLocaleString("id-ID");
@@ -191,15 +252,23 @@ const monthName=k=>{const [y,m]=k.split("-").map(Number);return new Date(y,m-1,1
 const dateName=iso=>!iso?"Belum diisi":new Date(iso+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 const sortedKeys=()=>Object.keys(state.months).sort();
 const prevKey=k=>{const a=sortedKeys(),i=a.indexOf(k);return i>0?a[i-1]:null};
+const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dayDiff=iso=>{if(!iso)return null;const due=new Date(iso+"T00:00:00");return Math.round((due-todayStart())/86400000)};
 
-function cat(data={}){return{id:data.id||`c_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name:data.name||"Bagian Baru",icon:data.icon||"🧾",isSavings:!!data.isSavings||/tabung/i.test(data.name||""),amount:Number(data.amount)||0,direction:data.direction||"none",history:Array.isArray(data.history)?data.history:[]}}
-function monthData(prev=null){return{payday:"",salary:0,carryover:0,paid:0,payments:[],salaryDirection:"none",allocatedDirection:"none",remainingDirection:"none",paidDirection:"none",categories:prev?prev.categories.map(c=>({...c,amount:0,direction:"none",history:[]})):DEFAULT_CATS.map(cat)}}
+function cat(data={}){return{id:data.id||`c_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name:data.name||"Bagian Baru",icon:data.icon||"🧾",isSavings:!!data.isSavings||/tabung/i.test(data.name||""),budget:Number(data.budget)||0,amount:Number(data.amount)||0,direction:data.direction||"none",history:Array.isArray(data.history)?data.history:[]}}
+function monthData(prev=null){return{payday:"",salary:0,carryover:0,paid:0,payments:[],savingsTarget:0,bills:[],salaryDirection:"none",allocatedDirection:"none",remainingDirection:"none",paidDirection:"none",categories:prev?prev.categories.map(c=>({...c,amount:0,direction:"none",history:[]})):DEFAULT_CATS.map(cat)}}
 function normalizeMonth(v){
- const base=monthData(),categories=Array.isArray(v?.categories)?v.categories.map(cat):base.categories;
+ const base=monthData();
  let payments=Array.isArray(v?.payments)?v.payments:[];
- if(!payments.length){categories.forEach(c=>c.history.forEach(h=>{if(h.kind==="purchase"&&h.delta<0)payments.push({amount:Math.abs(h.delta),item:h.item,photo:h.photo,categoryName:c.name,icon:c.icon,time:h.time,ts:h.ts})}))}
+ const rawCats=Array.isArray(v?.categories)?v.categories:base.categories;
+ const categories=rawCats.map(c=>{
+  const used=payments.filter(p=>p.categoryId===c.id).reduce((a,p)=>a+(Number(p.amount)||0),0);
+  const budget=Number(c.budget)||(Number(c.amount)||0)+used;
+  return {...cat(c),budget};
+ });
+ if(!payments.length){categories.forEach(c=>c.history.forEach(h=>{if(h.kind==="purchase"&&h.delta<0)payments.push({amount:Math.abs(h.delta),item:h.item,photo:h.photo,categoryId:c.id,categoryName:c.name,icon:c.icon,time:h.time,ts:h.ts})}))}
  const paid=Number(v?.paid)||payments.reduce((a,p)=>a+(Number(p.amount)||0),0);
- return{...base,...(v||{}),categories,payments,paid};
+ return{...base,...(v||{}),categories,payments,paid,savingsTarget:Number(v?.savingsTarget)||0,bills:Array.isArray(v?.bills)?v.bills:[]};
 }
 function defaultState(){const k=monthKey(new Date());return{activeMonth:k,months:{[k]:monthData()}}}
 function migrate(raw){
@@ -209,20 +278,50 @@ function migrate(raw){
  return s;
 }
 function load(){try{return migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return defaultState()}}
-let state=load(),activeId=null,editingId=null,selectedIcon=ICONS[0],purchasePhoto="",toastTimer;
+let state=load(),activeId=null,editingId=null,editingBillId=null,selectedIcon=ICONS[0],purchasePhoto="",toastTimer;
 const m=()=>state.months[state.activeMonth];
 const allocated=x=>x.categories.reduce((a,c)=>a+c.amount,0);
 const remaining=x=>x.salary+x.carryover-allocated(x);
+const available=x=>Math.max(0,x.salary+x.carryover-(x.paid||0));
 const savings=x=>x.categories.filter(c=>c.isSavings).reduce((a,c)=>a+c.amount,0);
+const usedOf=(x,c)=>x.payments.filter(p=>p.categoryId===c.id).reduce((a,p)=>a+(Number(p.amount)||0),0);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("Penyimpanan penuh: foto terlalu besar. Coba foto lebih kecil.")}}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2400)}
 function ensure(k){if(state.months[k])return;const pk=prevKey(k),prev=pk?state.months[pk]:null,data=monthData(prev);if(prev)data.carryover=Math.max(0,remaining(prev));state.months[k]=data}
 function setDir(el,d){el.className="summary-value "+(d||"none")}
+
+function renderMonthSummary(){
+ const x=m(),final=available(x);
+ $("summaryMonth").textContent=monthName(state.activeMonth);
+ $("sumSalary").textContent=fmt(x.salary);$("sumPaid").textContent=fmt(x.paid||0);$("sumFinal").textContent=fmt(final);
+}
+function renderDaily(){
+ const x=m(),d=dayDiff(x.payday),money=available(x);
+ if(d===null){$("daysText").textContent="📅 Isi tanggal gajian untuk menghitung sisa hari.";$("safeText").textContent="💵 Batas pengeluaran aman per hari: Rp 0";return}
+ if(d<0){$("daysText").textContent="📅 Tanggal gajian bulan ini sudah lewat.";$("safeText").textContent=`💵 Uang tersisa: ${fmt(money)}`;return}
+ if(d===0){$("daysText").textContent="📅 Hari ini adalah tanggal gajian.";$("safeText").textContent=`💵 Uang tersedia hari ini: ${fmt(money)}`;return}
+ $("daysText").textContent=`📅 Sisa ${d} hari lagi menuju gajian`;
+ $("safeText").textContent=`💵 Batas pengeluaran aman per hari: ${fmt(money/d)}`;
+}
+function renderTarget(){
+ const x=m(),target=x.savingsTarget||0,saved=savings(x),pct=target?Math.min(100,saved/target*100):0;
+ $("targetInput").value=target?target.toLocaleString("id-ID"):"";
+ $("targetText").textContent=fmt(target);$("savedText").textContent=fmt(saved);$("targetPct").textContent=(target?Math.round(saved/target*100):0)+"%";
+ $("targetRemain").textContent=fmt(Math.max(0,target-saved));$("targetBar").style.width=pct+"%";
+}
+function categoryWarning(c,used){
+ const budget=c.budget||0,ratio=budget?used/budget:0;
+ if(budget>0&&ratio>=1)return{level:"warn-100",text:"❌ Anggaran untuk kategori ini sudah habis!"};
+ if(ratio>=.9)return{level:"warn-90",text:"⚠️ Hati-hati, anggaran hampir habis!"};
+ if(ratio>=.7)return{level:"warn-70",text:"Mendekati batas anggaran"};
+ return{level:"",text:""};
+}
 function renderCats(){
  const grid=$("categoryGrid");grid.innerHTML="";
  m().categories.forEach(c=>{
-  const card=document.createElement("article");card.className="category-card";card.dataset.id=c.id;card.setAttribute("role","button");card.tabIndex=0;
-  card.innerHTML=`<button class="edit-cat-btn" data-edit="${c.id}" type="button">✎</button><span class="category-icon">${c.icon}</span><span class="category-name">${esc(c.name)}</span>${c.isSavings?'<span class="badge">Tabungan</span>':''}<span class="category-amount ${c.direction}">${fmt(c.amount)}</span>`;
+  const used=usedOf(m(),c),w=categoryWarning(c,used);
+  const card=document.createElement("article");card.className=`category-card ${w.level}`;card.dataset.id=c.id;card.setAttribute("role","button");card.tabIndex=0;
+  card.innerHTML=`<button class="edit-cat-btn" data-edit="${c.id}" type="button">✎</button><span class="category-icon">${c.icon}</span><span class="category-name ${w.level}">${esc(c.name)}</span>${c.isSavings?'<span class="badge">Tabungan</span>':''}<span class="category-amount ${c.direction}">${fmt(c.amount)}</span><small class="cat-budget">Terpakai ${fmt(used)} / ${fmt(c.budget||0)}</small>${w.text?`<small class="cat-warning ${w.level}">${w.text}</small>`:""}`;
   card.onclick=e=>{if(e.target.closest(".edit-cat-btn"))return;openAmount(c.id)};
   card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openAmount(c.id)}};
   grid.appendChild(card);
@@ -233,8 +332,7 @@ function renderSummary(){
  const x=m(),a=allocated(x);
  $("totalSalary").textContent=fmt(x.salary);$("totalAllocated").textContent=fmt(a);$("totalPaid").textContent=fmt(x.paid||0);
  setDir($("totalSalary"),x.salaryDirection);setDir($("totalAllocated"),x.allocatedDirection);setDir($("totalPaid"),x.paid?x.paidDirection||"down":"none");
- $("paidText").textContent=fmt(x.paid||0);
- $("carryText").textContent=fmt(x.carryover);
+ $("paidText").textContent=fmt(x.paid||0);$("carryText").textContent=fmt(x.carryover);
 }
 function paymentHTML(p){
  const icon=p.photo?`<img src="${p.photo}" alt="${esc(p.item||"foto pembayaran")}">`:`<span class="payment-icon">${esc(p.icon||"💳")}</span>`;
@@ -244,7 +342,23 @@ function renderPayments(){
  const list=m().payments||[];
  $("paymentList").innerHTML=list.length?list.slice(0,6).map(paymentHTML).join(""):'<p class="hint">Belum ada pembayaran. Klik “Catat Pembayaran” untuk mencatat uang yang terpakai.</p>';
 }
-function renderMain(){$("monthInput").value=state.activeMonth;$("paydayInput").value=m().payday;$("salaryInput").value=m().salary?m().salary.toLocaleString("id-ID"):"";renderCats();renderSummary();renderPayments()}
+function renderBills(){
+ const x=m(),bills=[...(x.bills||[])].sort((a,b)=>a.due.localeCompare(b.due));
+ const urgent=bills.filter(b=>{const d=dayDiff(b.due);return d!==null&&d<=7});
+ $("billAlert").hidden=!urgent.length;
+ $("billAlert").className="bill-alert"+(urgent.some(b=>dayDiff(b.due)<0)?" overdue":"");
+ $("billAlert").innerHTML=urgent.map(b=>{
+  const d=dayDiff(b.due),status=d<0?"sudah lewat":d===0?"jatuh tempo hari ini":`jatuh tempo ${d} hari lagi`;
+  return `⏰ PENGINGAT TAGIHAN: ${esc(b.name)} ${status}, nominal ${fmt(b.amount)}`;
+ }).join("<br>");
+ $("billList").innerHTML=bills.length?bills.map(b=>{
+  const d=dayDiff(b.due),cls=d<0?"overdue":d<=7?"urgent":"";
+  const status=d<0?"Sudah lewat":d===0?"Hari ini":`${d} hari lagi`;
+  return `<div class="bill-item ${cls}"><div class="bill-main"><b>${esc(b.name)}</b><small>${dateName(b.due)} · ${status}</small></div><div class="bill-right"><b>${fmt(b.amount)}</b><button class="bill-del" data-del-bill="${b.id}" type="button" aria-label="Hapus tagihan">×</button></div></div>`;
+ }).join(""):'<p class="hint">Belum ada tagihan. Tambahkan tagihan untuk mendapat pengingat 7 hari sebelum jatuh tempo.</p>';
+ $("billList").querySelectorAll("[data-del-bill]").forEach(btn=>btn.onclick=()=>deleteBill(btn.dataset.delBill));
+}
+function renderMain(){$("monthInput").value=state.activeMonth;$("paydayInput").value=m().payday;$("salaryInput").value=m().salary?m().salary.toLocaleString("id-ID"):"";renderMonthSummary();renderDaily();renderTarget();renderCats();renderSummary();renderPayments();renderBills()}
 function historyHTML(c){
  if(!c.history.length)return '<div class="history-item"><div class="history-main"><b>Belum ada perubahan</b></div></div>';
  return c.history.slice(0,8).map(h=>{
@@ -254,7 +368,9 @@ function historyHTML(c){
 }
 function renderModal(){
  const c=m().categories.find(x=>x.id===activeId);if(!c)return;
+ const used=usedOf(m(),c);
  $("modalIcon").textContent=c.icon;$("modalName").textContent=c.name;$("modalAmount").textContent=fmt(c.amount);$("modalAmount").className="current-amount "+c.direction;
+ $("modalBudget").textContent=`Anggaran ${fmt(c.budget||0)} · Terpakai ${fmt(used)}`;
  $("denomGrid").innerHTML=DENOMS.map(v=>`<div class="denom-row"><button class="step-btn minus" data-d="-${v}" type="button">−</button><span class="denom-value">${fmt(v)}</span><button class="step-btn plus" data-d="${v}" type="button">+</button></div>`).join("");
  $("modalHistory").innerHTML=historyHTML(c);
 }
@@ -264,7 +380,7 @@ function change(delta){
  const x=m(),c=x.categories.find(v=>v.id===activeId);if(!c)return;
  if(delta>0&&delta>remaining(x))return toast(`Sisa belum dibagi hanya ${fmt(remaining(x))}`);
  if(delta<0&&Math.abs(delta)>c.amount)return toast("Nominal tidak bisa kurang dari Rp 0");
- c.amount+=delta;c.direction=delta>0?"up":"down";c.history.unshift({delta,time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})});
+ c.amount+=delta;c.budget=Math.max(0,(c.budget||0)+delta);c.direction=delta>0?"up":"down";c.history.unshift({delta,time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})});
  x.allocatedDirection=delta>0?"up":"down";x.remainingDirection=delta>0?"down":"up";
  save();renderMain();renderModal();
 }
@@ -287,7 +403,7 @@ function savePurchase(){
  const item=$("itemNameInput").value.trim()||"Pembayaran",amount=num($("purchaseAmountInput").value),id=$("purchaseCategorySelect").value,x=m(),c=x.categories.find(v=>v.id===id);
  if(!amount)return toast("Isi nominal pembayaran");
  if(!c)return toast("Pilih kategori");
- if(amount>c.amount)return toast(`Saldo ${c.name} hanya ${fmt(c.amount)}. Tambah nominal kategori dulu.`);
+ if(amount>c.amount)return toast(`Sisa anggaran ${c.name} hanya ${fmt(c.amount)}. Tambah anggaran dulu.`);
  const now=new Date(),time=now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),ts=now.getTime();
  const payment={amount,item,photo:purchasePhoto,categoryId:id,categoryName:c.name,icon:c.icon,kind:purchasePhoto?"purchase":"payment",time,ts};
  x.paid=(x.paid||0)+amount;x.paidDirection="down";x.payments.unshift(payment);
@@ -302,7 +418,7 @@ function renderIcons(){
 }
 function openCategory(id=null){
  editingId=id;const c=id?m().categories.find(x=>x.id===id):null;
- $("categoryEditorTitle").textContent=c?"Edit Bagian":"Tambah Bagian";$("categoryNameInput").value=c?c.name:"";$("savingsCheck").checked=c?c.isSavings:false;selectedIcon=c?c.icon:ICONS[0];
+ $("categoryEditorTitle").textContent=c?"Edit Bagian":"Tambah Bagian";$("categoryNameInput").value=c?c.name:"";$("budgetInput").value=c&&c.budget?c.budget.toLocaleString("id-ID"):"";$("savingsCheck").checked=c?c.isSavings:false;selectedIcon=c?c.icon:ICONS[0];
  $("categoryActions").className="editor-actions"+(c?" three":"");
  if(c&&!$("deleteCatBtn")){const b=document.createElement("button");b.id="deleteCatBtn";b.className="editor-btn delete";b.textContent="Hapus";b.onclick=deleteCategory;$("categoryActions").prepend(b)}
  if(!c&&$("deleteCatBtn"))$("deleteCatBtn").remove();
@@ -311,15 +427,32 @@ function openCategory(id=null){
 function closeCategory(){$("categoryOverlay").classList.remove("open");editingId=null}
 function saveCategory(){
  const name=$("categoryNameInput").value.trim();if(!name)return toast("Nama tidak boleh kosong");
- const isSavings=$("savingsCheck").checked;
- if(editingId){const c=m().categories.find(x=>x.id===editingId);Object.assign(c,{name,icon:selectedIcon,isSavings})}
- else m().categories.push(cat({name,icon:selectedIcon,isSavings}));
+ const budget=num($("budgetInput").value),isSavings=$("savingsCheck").checked;
+ if(editingId){
+  const c=m().categories.find(x=>x.id===editingId),oldBudget=c.budget||0;
+  c.name=name;c.icon=selectedIcon;c.isSavings=isSavings;c.budget=budget;c.amount=Math.max(0,c.amount+(budget-oldBudget));
+ }else m().categories.push(cat({name,icon:selectedIcon,isSavings,budget,amount:budget}));
  save();renderMain();closeCategory();toast("Bagian tersimpan");
 }
 function deleteCategory(){
  if(!editingId)return;const c=m().categories.find(x=>x.id===editingId);if(!confirm(`Hapus ${c.name}?`))return;
  m().categories=m().categories.filter(x=>x.id!==editingId);save();renderMain();closeCategory();
 }
+function openBill(id=null){
+ editingBillId=id;const b=id?m().bills.find(x=>x.id===id):null;
+ $("billEditorTitle").textContent=b?"Edit Tagihan":"Tambah Tagihan";
+ $("billNameInput").value=b?b.name:"";$("billAmountInput").value=b&&b.amount?b.amount.toLocaleString("id-ID"):"";$("billDueInput").value=b?b.due:"";
+ $("billOverlay").classList.add("open");setTimeout(()=>$("billNameInput").focus(),100);
+}
+function closeBill(){$("billOverlay").classList.remove("open");editingBillId=null}
+function saveBill(){
+ const name=$("billNameInput").value.trim(),amount=num($("billAmountInput").value),due=$("billDueInput").value;
+ if(!name)return toast("Isi nama tagihan");if(!amount)return toast("Isi nominal tagihan");if(!due)return toast("Pilih tanggal jatuh tempo");
+ if(editingBillId){const b=m().bills.find(x=>x.id===editingBillId);Object.assign(b,{name,amount,due})}
+ else m().bills.push({id:`b_${Date.now()}`,name,amount,due});
+ save();renderBills();closeBill();toast("Tagihan tersimpan");
+}
+function deleteBill(id){if(!confirm("Hapus tagihan ini?"))return;m().bills=m().bills.filter(b=>b.id!==id);save();renderBills()}
 function renderHistory(){
  const x=m(),all=sortedKeys().map(k=>state.months[k]);
  $("histSalary").textContent=fmt(x.salary);$("histPaid").textContent=fmt(x.paid||0);$("histSavings").textContent=fmt(all.reduce((a,v)=>a+savings(v),0));
@@ -327,7 +460,7 @@ function renderHistory(){
  const payments=x.payments||[];
  $("paymentHistoryList").innerHTML=payments.length?payments.map(paymentHTML).join(""):'<p class="hint">Belum ada pembayaran. Klik “Catat Pembayaran” di halaman utama.</p>';
  $("historyList").innerHTML=all.slice().reverse().map(k=>{
-  const v=state.months[k],r=remaining(v),sv=savings(v);
+  const v=state.months[k],r=available(v),sv=savings(v);
   return `<article class="month-card"><div class="month-card-head"><div><div class="month-card-title">${monthName(k)}</div><div class="month-card-date">Gajian: ${dateName(v.payday)}</div></div><b style="color:${r<0?"#dc2626":"#15803d"}">Sisa ${fmt(r)}</b></div>
   <div class="month-grid"><div><b>Gaji</b><span>${fmt(v.salary)}</span></div><div><b>Sisa lalu</b><span>${fmt(v.carryover)}</span></div><div><b>Terbagi</b><span>${fmt(allocated(v))}</span></div><div><b>Terpakai</b><span>${fmt(v.paid||0)}</span></div><div><b>Tabungan bulan ini</b><span>${fmt(sv)}</span></div></div>
   <button class="month-open" data-open="${k}" type="button">Buka bulan ini</button></article>`;
@@ -338,9 +471,11 @@ function route(){const hist=location.hash==="#/riwayat";$("mainPage").hidden=his
 $("prevMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,-1);ensure(state.activeMonth);save();renderMain()};
 $("nextMonth").onclick=()=>{state.activeMonth=shiftKey(state.activeMonth,1);ensure(state.activeMonth);save();renderMain();toast("Bulan baru dibuat; data lama tetap ada")};
 $("monthInput").onchange=e=>{if(!e.target.value)return;state.activeMonth=e.target.value;ensure(state.activeMonth);save();renderMain()};
-$("paydayInput").onchange=e=>{m().payday=e.target.value;save()};
+$("paydayInput").onchange=e=>{m().payday=e.target.value;save();renderDaily()};
 $("salaryInput").oninput=e=>e.target.value=fmtInput(e.target.value);
 $("saveSalaryBtn").onclick=()=>{const v=num($("salaryInput").value);if(!$("salaryInput").value.replace(/[^\d]/g,""))return toast("Masukkan gaji");const old=m().salary;m().salary=v;m().salaryDirection=v>old?"up":v<old?"down":"none";m().remainingDirection=v>old?"up":v<old?"down":"none";save();renderMain();toast("Gaji tersimpan")};
+$("targetInput").oninput=e=>e.target.value=fmtInput(e.target.value);
+$("targetInput").onchange=e=>{m().savingsTarget=num(e.target.value);save();renderTarget()};
 $("historyBtn").onclick=$("goHistory").onclick=()=>location.hash="#/riwayat";
 $("backBtn").onclick=()=>{if(location.hash==="#/riwayat")location.hash="";else history.back()};
 $("shareBtn").onclick=()=>{if(navigator.share)navigator.share({title:"Pembagian Gaji",url:location.href}).catch(()=>{});else{navigator.clipboard?.writeText(location.href);toast("Link disalin")}};
@@ -351,16 +486,17 @@ $("addCustomBtn").onclick=()=>{const v=num($("customAmount").value);if(v)change(
 $("subCustomBtn").onclick=()=>{const v=num($("customAmount").value);if(v)change(-v)};
 $("closeAmountBtn").onclick=closeAmount;$("amountOverlay").onclick=e=>{if(e.target===$("amountOverlay"))closeAmount()};
 $("cameraBtn").onclick=()=>{openPurchase();$("photoInput").click()};
-$("addPaymentBtn").onclick=openPurchase;
-$("paidCard").onclick=openPurchase;
+$("addPaymentBtn").onclick=openPurchase;$("paidCard").onclick=openPurchase;
 $("paymentHistoryBtn").onclick=()=>{location.hash="#/riwayat";setTimeout(()=>$("paymentHistoryList")?.scrollIntoView({behavior:"smooth",block:"start"}),120)};
 $("takePhotoBtn").onclick=()=>$("photoInput").click();$("photoInput").onchange=handlePhoto;
 $("closePurchaseBtn").onclick=closePurchase;$("purchaseOverlay").onclick=e=>{if(e.target===$("purchaseOverlay"))closePurchase()};$("savePurchaseBtn").onclick=savePurchase;
 $("editCategoryBtn").onclick=()=>openCategory(activeId);
 $("closeCategoryBtn").onclick=closeCategory;$("cancelCategoryBtn").onclick=closeCategory;$("saveCategoryBtn").onclick=saveCategory;
 $("categoryOverlay").onclick=e=>{if(e.target===$("categoryOverlay"))closeCategory()};
+$("addBillBtn").onclick=()=>openBill();$("closeBillBtn").onclick=closeBill;$("cancelBillBtn").onclick=closeBill;$("saveBillBtn").onclick=saveBill;
+$("billOverlay").onclick=e=>{if(e.target===$("billOverlay"))closeBill()};
 $("saveCarryBtn").onclick=()=>{const k=$("carryMonthInput").value;if(!k)return;ensure(k);const v=num($("carryInput").value),old=state.months[k].carryover;state.months[k].carryover=v;state.months[k].remainingDirection=v>old?"up":v<old?"down":"none";save();renderHistory();renderMain();toast("Sisa bulan lalu tersimpan")};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCategory();closePurchase();closeAmount()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBill();closeCategory();closePurchase();closeAmount()}});
 window.addEventListener("hashchange",route);
 ensure(state.activeMonth);renderMain();route();
 </script>
